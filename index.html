@@ -285,6 +285,39 @@
       color: var(--note-blue);
     }
 
+    .input-with-red {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .input-with-red input[type="text"],
+    .input-with-red textarea {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .red-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #dc2626;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .red-toggle input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #dc2626;
+      cursor: pointer;
+    }
+
     .chip-row {
       display: flex;
       flex-wrap: wrap;
@@ -518,7 +551,7 @@
 
     .cell-subject {
       text-align: center;
-      font-size: 28px;
+      font-size: 41px;
       font-weight: 800;
       padding: 0 6px;
       white-space: nowrap;
@@ -527,7 +560,7 @@
     }
 
     .cell-prep {
-      font-size: 21px;
+      font-size: 34px;
       font-weight: 700;
       padding: 0 12px;
       overflow: hidden;
@@ -538,7 +571,7 @@
       text-align: left;
       vertical-align: middle;
       padding-left: 16px;
-      font-size: 30px;
+      font-size: 40px;
       font-weight: 800;
       color: var(--text-main);
     }
@@ -558,12 +591,16 @@
       align-items: center;
       padding: 0 16px 0 22px;
       border-bottom: 1.5px dashed #5d97c8;
-      font-size: 25px;
+      font-size: 43px;
       font-weight: 700;
       color: var(--text-main);
       overflow: hidden;
       white-space: nowrap;
-      text-overflow: ellipsis;
+      text-overflow: clip;
+    }
+
+    .note-hw-row.is-motimono {
+      text-overflow: clip;
     }
 
     .note-hw-row::before {
@@ -625,7 +662,7 @@
     .note-notice-content {
       flex: 1;
       padding: 0 20px;
-      font-size: 24px;
+      font-size: 42px;
       font-weight: 700;
       color: var(--text-main);
       line-height: 61px;
@@ -642,6 +679,30 @@
     .note-notice-line .circle-mark {
       vertical-align: middle;
       transform: translateY(-1px);
+    }
+
+    /* 宿題が4つあるときに右ページの下から4行目・3行目へ表示する持ちもの欄 */
+    .note-notice-moti-overflow {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc((100% / 11) * 2);
+      height: calc((100% / 11) * 2);
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      pointer-events: none;
+    }
+
+    .note-notice-moti-row {
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--text-main);
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: clip;
     }
 
     .note-notice-row {
@@ -678,6 +739,14 @@
       vertical-align: middle;
     }
 
+    .circle-mark-spacer {
+      display: inline-block;
+      width: 1.28em;
+      font-size: 0.78em;
+      margin-right: 8px;
+      flex-shrink: 0;
+    }
+
     /* 赤字強調表示 */
     .text-red {
       color: #dc2626 !important;
@@ -689,10 +758,10 @@
     }
 
     /* 文字サイズ切替 */
-    .notebook-spread.font-lg .cell-subject { font-size: 32px; }
-    .notebook-spread.font-lg .cell-prep { font-size: 24px; }
-    .notebook-spread.font-lg .note-hw-row { font-size: 28px; }
-    .notebook-spread.font-lg .note-notice-content { font-size: 27px; }
+    .notebook-spread.font-lg .cell-subject { font-size: 45px; }
+    .notebook-spread.font-lg .cell-prep { font-size: 37px; }
+    .notebook-spread.font-lg .note-hw-row { font-size: 46px; }
+    .notebook-spread.font-lg .note-notice-content { font-size: 45px; }
 
     /* 電子黒板用の控えめヒントと隠しメニューバー */
     .student-hint {
@@ -835,16 +904,64 @@
     .sync-badge.is-online { background: #dcfce7; border-color: #86efac; color: #166534; }
     .sync-badge.is-error { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
 
-    /* 学級登録・接続モーダル */
+    /* 4つの同期ステータスバッジを常時表示（該当のみ点灯・他はグレー） */
+    .sync-badge-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid #e2e8f0;
+      background: #f1f5f9;
+      color: #94a3b8;
+      opacity: 0.65;
+      transition: all 0.2s ease;
+    }
+    .sync-pill.is-active {
+      opacity: 1;
+      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.06);
+    }
+    .sync-pill.is-active[data-sync-mode="local"] {
+      background: #e0f2fe;
+      border-color: #38bdf8;
+      color: #0369a1;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.45);
+    }
+    .sync-pill.is-active[data-sync-mode="syncing"] {
+      background: #fef9c3;
+      border-color: #eab308;
+      color: #854d0e;
+      box-shadow: 0 0 8px rgba(234, 179, 8, 0.45);
+    }
+    .sync-pill.is-active[data-sync-mode="online"] {
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #166534;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.45);
+    }
+    .sync-pill.is-active[data-sync-mode="error"] {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.45);
+    }
     .modal-backdrop {
+      display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.62);
-      display: none;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(4px);
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 90;
     }
     .modal-backdrop.is-open { display: flex; }
     .modal-card {
@@ -897,7 +1014,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head>
-<body data-view="teacher">
+<body data-view="student">
 
   <!-- ===================== 先生用（入力）画面 ===================== -->
   <section id="screen-teacher">
@@ -919,7 +1036,12 @@
           <strong>毎日の使い方：</strong>日付を選ぶと基本時間割が自動で入ります。左下で「宿題・持ちもの（4行）」、右半分で「連絡事項」を入力します。
         </div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <span id="sync-status-teacher" class="sync-badge is-local">ローカルのみ</span>
+          <div id="sync-status-teacher" class="sync-badge-group" aria-label="同期状態">
+            <span class="sync-pill is-active" data-sync-mode="local">未設定</span>
+            <span class="sync-pill" data-sync-mode="syncing">同期中</span>
+            <span class="sync-pill" data-sync-mode="online">オンライン同期済</span>
+            <span class="sync-pill" data-sync-mode="error">同期エラー</span>
+          </div>
           <span id="save-status" class="badge-ok">自動保存済み</span>
         </div>
       </div>
@@ -971,48 +1093,88 @@
           <div class="card-title">
             <span>左下：宿題・持ちもの（4行）</span>
           </div>
-          <div class="chip-row" id="hw-chips"></div>
-          <textarea id="input-homework" rows="5" placeholder="[し] か 4字（陸まで）&#10;[し] け 11 ②〜⑤&#10;[し] 音「ごんぎつね」6場面&#10;[も] 絵の具道具"></textarea>
-          <div class="label-sm">※行頭に「<code>[し]</code>」「<code>[も]</code>」で自動丸囲み。赤字にしたいときは行頭に「<code>[赤]</code>」または文字を「<code>**文字**</code>」で囲みます。</div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <label class="label-sm">宿題（1つ目に自動で「○し」が付きます）</label>
+            <div class="chip-row" id="hw-chips"></div>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <div class="input-with-red">
+                <input id="input-hw-0" type="text" data-hw-idx="0" placeholder="宿題 1（例：か）" />
+                <label class="red-toggle"><input id="input-hw-red-0" type="checkbox" />赤</label>
+              </div>
+              <div class="input-with-red">
+                <input id="input-hw-1" type="text" data-hw-idx="1" placeholder="宿題 2（例：け）" />
+                <label class="red-toggle"><input id="input-hw-red-1" type="checkbox" />赤</label>
+              </div>
+              <div class="input-with-red">
+                <input id="input-hw-2" type="text" data-hw-idx="2" placeholder="宿題 3（例：音〜）" />
+                <label class="red-toggle"><input id="input-hw-red-2" type="checkbox" />赤</label>
+              </div>
+              <div class="input-with-red">
+                <input id="input-hw-3" type="text" data-hw-idx="3" placeholder="宿題 4" />
+                <label class="red-toggle"><input id="input-hw-red-3" type="checkbox" />赤</label>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:6px; margin-top:4px;">
+            <label class="label-sm">持ちもの（1つ目に自動で「○も」が付きます／長い場合は文字を自動縮小）</label>
+            <div class="chip-row" id="motimono-chips"></div>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <div class="input-with-red">
+                <input id="input-moti-0" type="text" data-moti-idx="0" placeholder="持ちもの 1（例：絵の具道具）" />
+                <label class="red-toggle"><input id="input-moti-red-0" type="checkbox" />赤</label>
+              </div>
+              <div class="input-with-red">
+                <input id="input-moti-1" type="text" data-moti-idx="1" placeholder="持ちもの 2（例：体操服）" />
+                <label class="red-toggle"><input id="input-moti-red-1" type="checkbox" />赤</label>
+              </div>
+            </div>
+          </div>
+          <div class="label-sm">※「赤」にチェックを入れると赤字で表示されます（一部の文字だけ赤くしたいときは <code>**文字**</code>）。</div>
         </div>
 
         <div class="card">
           <div class="card-title">
             <span>右半分：その他の連絡事項</span>
+            <label class="red-toggle"><input id="input-notice-red" type="checkbox" />赤字にする</label>
           </div>
           <div class="chip-row" id="notice-chips"></div>
-          <textarea id="input-notice" rows="5" placeholder="[れ] 保護者サインをお願いします。&#10;[れ] あしたは14時45分下校です。"></textarea>
-          <div class="label-sm">※行頭に「<code>[れ]</code>」で自動丸囲み。赤字にしたいときは行頭に「<code>[赤]</code>」または文字を「<code>**文字**</code>」で囲みます。</div>
+          <textarea id="input-notice" rows="5" placeholder="[れ] あしたは14時45分下校です。"></textarea>
+          <div class="label-sm">※行頭に「<code>[れ]</code>」で自動丸囲み。「赤字にする」で全体を赤字にできます（一部だけなら <code>**文字**</code>）。</div>
         </div>
+      </div>
+
+      <!-- 画面下部のプレビューボタン -->
+      <div class="form-row" style="justify-content:center; margin-top:4px;">
+        <button id="btn-go-student-bottom" type="button" class="btn btn-primary" style="font-size:16px; padding:12px 28px;">電子黒板で表示（プレビュー） →</button>
       </div>
     </main>
   </section>
 
-  <!-- ===================== れんらくノート表示（児童・電子黒板）画面 ===================== -->
-  <section id="screen-student" aria-label="れんらくノート表示">
+  <!-- ===================== 児童・電子黒板用「れんらくノート表示」画面 ===================== -->
+  <section id="screen-student">
     <div id="student-stage">
       <div id="notebook-spread" class="notebook-spread">
         <!-- 左ページ -->
         <div class="note-left">
           <div class="note-header-left">
             <div class="date-display">
-              <span id="out-month" class="date-num">--</span>
+              <span id="out-month" class="date-num">1</span>
               <span class="date-unit">月</span>
-              <span id="out-day" class="date-num">--</span>
+              <span id="out-day" class="date-num">1</span>
               <span class="date-unit">日</span>
-              <div class="weekday-display">
-                <span id="out-weekday" class="weekday-char">-</span>
+              <span class="weekday-display">
+                <span id="out-weekday" class="weekday-char">月</span>
                 <span class="date-unit">曜日</span>
-              </div>
+              </span>
             </div>
             <div class="weather-box">
               <span>天気</span>
-              <div class="weather-blank" aria-label="天気記入欄（空欄）"></div>
+              <div class="weather-blank"></div>
             </div>
           </div>
 
           <div class="note-schedule-wrap">
-            <div class="vertical-label" aria-hidden="true">
+            <div class="vertical-label">
               <span>明</span><span>日</span><span>の</span><span>予</span><span>定</span>
             </div>
             <table class="note-table">
@@ -1027,7 +1189,6 @@
             </table>
           </div>
 
-          <!-- 宿題・持ちもの：4行（点線） -->
           <div id="out-homework-rows" class="note-hw-wrap"></div>
         </div>
 
@@ -1035,23 +1196,20 @@
         <div class="note-right">
           <div class="note-header-right">
             <span>連絡事項</span>
-            <span id="out-class-badge" style="font-size:15px; font-weight:700; opacity:0.85;"></span>
+            <span id="out-class-badge" style="font-size:14px; font-weight:700; color:#64748b;"></span>
           </div>
           <div id="out-notice-rows" class="note-notice-wrap"></div>
         </div>
       </div>
     </div>
 
-    <!-- 右下の目立たないショートカット案内 -->
-    <div id="student-hint" class="student-hint" title="クリックでもメニューを開閉できます">
-      メニュー表示：Esc ／ Ctrl + E
-    </div>
+    <div id="student-hint" class="student-hint">メニュー表示：Esc ／ Ctrl + E</div>
 
-    <!-- 普段は隠れている下部操作バー -->
-    <div id="student-bar" class="student-bar">
+    <div class="student-bar">
       <button id="bar-back-teacher" type="button" class="bar-btn is-primary">← 先生用（入力）</button>
-      <button id="bar-prev-day" type="button" class="bar-btn">◀ 前日</button>
-      <button id="bar-next-day" type="button" class="bar-btn">翌日 ▶</button>
+      <button id="bar-prev-day" type="button" class="bar-btn">前の日</button>
+      <button id="bar-next-day" type="button" class="bar-btn">次の日</button>
+      <button id="bar-hiragana-toggle" type="button" class="bar-btn">表示：漢字</button>
       <button id="bar-font-toggle" type="button" class="bar-btn">文字：標準</button>
       <button id="bar-fullscreen" type="button" class="bar-btn">全画面</button>
       <button id="bar-print" type="button" class="bar-btn">印刷</button>
@@ -1063,8 +1221,8 @@
   <section id="screen-settings">
     <header class="app-header">
       <div class="app-brand">
-        <span>⚙️</span>
-        <span>設定（基本時間割・クラウド同期）</span>
+        <span>📘</span>
+        <span>デジタル連絡ノート（設定）</span>
       </div>
       <nav class="nav-tabs">
         <button id="btn-set-teacher" type="button" class="btn">先生用（入力）</button>
@@ -1074,21 +1232,42 @@
     </header>
 
     <main class="container">
-      <!-- 基本時間割 -->
+      <!-- 1. クラウド同期 -->
       <div class="card">
         <div class="card-title">
-          <span>基本時間割の登録</span>
-          <span class="label-sm">日付を選ぶと自動で反映されます</span>
+          <span>1. クラウド同期（Firebase）</span>
+          <div id="sync-status-settings" class="sync-badge-group" aria-label="同期状態">
+            <span class="sync-pill is-active" data-sync-mode="local">未設定</span>
+            <span class="sync-pill" data-sync-mode="syncing">同期中</span>
+            <span class="sync-pill" data-sync-mode="online">オンライン同期済</span>
+            <span class="sync-pill" data-sync-mode="error">同期エラー</span>
+          </div>
         </div>
+        <div class="form-row" style="justify-content:space-between;">
+          <div style="font-size:14px; line-height:1.7;">
+            <div>現在の学級ID：<strong id="setting-current-class">未設定（この端末のみ）</strong></div>
+            <div>この端末の役割：<strong id="setting-current-mode">先生用（編集）</strong></div>
+          </div>
+          <div class="form-row">
+            <button id="btn-open-class-modal" type="button" class="btn btn-primary">学級を登録・切替</button>
+            <button id="btn-copy-student-url" type="button" class="btn btn-soft">電子黒板用URLをコピー</button>
+          </div>
+        </div>
+      </div>
 
+      <!-- 2. 基本時間割の登録 -->
+      <div class="card">
+        <div class="card-title">
+          <span>2. 基本時間割の登録</span>
+        </div>
         <div id="base-day-tabs" class="day-tabs">
-          <button type="button" class="day-tab is-active" data-day="1">月曜</button>
-          <button type="button" class="day-tab" data-day="2">火曜</button>
-          <button type="button" class="day-tab" data-day="3">水曜</button>
-          <button type="button" class="day-tab" data-day="4">木曜</button>
-          <button type="button" class="day-tab" data-day="5">金曜</button>
+          <button type="button" class="day-tab is-active" data-day="1">月</button>
+          <button type="button" class="day-tab" data-day="2">火</button>
+          <button type="button" class="day-tab" data-day="3">水</button>
+          <button type="button" class="day-tab" data-day="4">木</button>
+          <button type="button" class="day-tab" data-day="5">金</button>
         </div>
-
+        <div class="chip-row" id="base-subject-chips"></div>
         <div style="overflow-x:auto;">
           <table class="edit-table">
             <thead>
@@ -1101,48 +1280,30 @@
             <tbody id="base-schedule-body"></tbody>
           </table>
         </div>
-
-        <div class="form-row" style="margin-top:4px;">
-          <label style="display:flex; align-items:center; gap:8px; font-size:14px; font-weight:700; cursor:pointer;">
+        <div class="form-row" style="gap:18px; margin-top:4px;">
+          <label class="form-row" style="cursor:pointer; font-size:14px; font-weight:700;">
             <input id="setting-default-same-as-base" type="checkbox" />
-            まだ編集していない日の初期状態を「基本時間割通り（○じどおり）」にする
+            <span>新しい日付では「基本時間割通り（○じどおり）」を初期値にする</span>
+          </label>
+          <label class="form-row" style="cursor:pointer; font-size:14px; font-weight:700;">
+            <input id="setting-hiragana-mode" type="checkbox" />
+            <span>ひらがなモード（低学年向け）</span>
           </label>
         </div>
       </div>
 
-      <!-- クラウド同期・学級接続 -->
+      <!-- 3. データ管理 -->
       <div class="card">
         <div class="card-title">
-          <span>クラウド同期・学級接続（Firebase）</span>
-          <span id="sync-status-settings" class="sync-badge is-local">ローカルのみ</span>
-        </div>
-        <div class="form-row" style="justify-content:space-between;">
-          <div style="font-size:13px; color:var(--text-sub); line-height:1.6;">
-            現在の学級ID：<strong id="setting-current-class" style="color:var(--note-blue);">未設定（この端末のみ）</strong><br />
-            モード：<strong id="setting-current-mode">先生用（編集）</strong>
-          </div>
-          <div class="form-row">
-            <button id="btn-open-class-modal" type="button" class="btn btn-soft">学級を登録・切替</button>
-            <button id="btn-copy-student-url" type="button" class="btn">電子黒板用URLをコピー</button>
-          </div>
-        </div>
-        <div class="label-sm">
-          ※同じ共通URLを開いても、初回に設定した学級IDはこのブラウザに記憶されます。電子黒板では「<code>?c=学級ID&amp;view=student</code>」または「<code>#学級ID</code>」でも直接開けます。
-        </div>
-      </div>
-
-      <!-- データ管理 -->
-      <div class="card">
-        <div class="card-title">
-          <span>データの書き出し・読み込み（バックアップ）</span>
+          <span>3. データ管理（バックアップ・初期化）</span>
         </div>
         <div class="form-row">
           <button id="btn-export-json" type="button" class="btn">JSONを書き出す</button>
           <label class="btn" style="cursor:pointer;">
-            JSONを読み込む
+            <span>JSONを読み込む</span>
             <input id="input-import-json" type="file" accept="application/json" style="display:none;" />
           </label>
-          <button id="btn-reset-all" type="button" class="btn btn-danger">初期化</button>
+          <button id="btn-reset-all" type="button" class="btn btn-danger">初期データに戻す</button>
         </div>
       </div>
     </main>
@@ -1215,23 +1376,66 @@
       const WEEKDAYS_JP = ['日', '月', '火', '水', '木', '金', '土'];
 
       const HW_CHIPS = [
-        '[し] か 4字',
-        '[し] け 11',
-        '[し] 音読',
-        '[も] 絵の具道具',
-        '[も] 体操服',
-        '[も] 習字道具',
-        '[も] けんばんハーモニカ',
-        '[赤] '
+        '音読',
+        '漢字',
+        '計算',
+        'プリント'
+      ];
+
+      const MOTIMONO_CHIPS = [
+        '絵の具道具',
+        '体操服',
+        '習字道具',
+        'けんばんハーモニカ',
+        '給食着',
+        '三角定規',
+        '分度器',
+        'コンパス',
+        'さいほう道具'
       ];
 
       const NOTICE_CHIPS = [
-        '[れ] 保護者サインをお願いします。',
         '[れ] あしたは14時45分下校です。',
         '[れ] 5時間授業です。',
-        '[れ] 水とうをわすれずに。',
-        '[赤] '
+        '[れ] 水とうをわすれずに。'
       ];
+
+      const SUBJECT_CHIPS = [
+        '国語', '書写', '算数', '社会', '理科', '生活',
+        '音楽', '図工', '家庭科', '体育', '道徳',
+        '総合', '外国語', '学活', '図書', '〃'
+      ];
+
+      const SUBJECT_HIRAGANA_MAP = {
+        '国語': 'こくご',
+        '書写': 'しょしゃ',
+        '算数': 'さんすう',
+        '社会': 'しゃかい',
+        '理科': 'りか',
+        '生活': 'せいかつ',
+        '音楽': 'おんがく',
+        '図工': 'ずこう',
+        '家庭科': 'かていか',
+        '家庭': 'かていか',
+        '体育': 'たいいく',
+        '道徳': 'どうとく',
+        '総合': 'そうごう',
+        '外国語': 'がいこくご',
+        '英語': 'えいご',
+        '学活': 'がっかつ',
+        '図書': 'としょ'
+      };
+
+      const WEEKDAYS_HIRAGANA_MAP = {
+        '日': 'にち', '月': 'げつ', '火': 'か', '水': 'すい',
+        '木': 'もく', '金': 'きん', '土': 'ど'
+      };
+
+      function toHiraganaSubject(subject) {
+        const s = String(subject || '');
+        if (!state.settings.hiraganaMode) return s;
+        return SUBJECT_HIRAGANA_MAP[s] || s;
+      }
 
       /* デフォルトデータ */
       function emptyPeriods() {
@@ -1253,6 +1457,7 @@
           settings: {
             defaultSameAsBase: false,
             fontLarge: false,
+            hiraganaMode: false,
             baseTimetable: {
               '1': [
                 { subject: '国語', prep: '' },
@@ -1302,13 +1507,14 @@
               periods: [
                 { subject: '英語', prep: '' },
                 { subject: '算数', prep: '' },
-                { subject: '総合', prep: 'ケナフ' },
-                { subject: '〃', prep: '〃' },
+                { subject: '総合', prep: '' },
+                { subject: '〃', prep: '' },
                 { subject: '理科', prep: '' },
                 { subject: '総合', prep: '' }
               ],
-              homework: '[し] か 4字（陸まで）\n[し] け 11 ②〜⑤\n[し] 音「ごんぎつね」6場面\n[も] 絵の具道具',
-              notice: '[れ] 保護者サインをお願いします。あしたは14時45分下校です。'
+              homework: 'か\nけ\n音〜',
+              motimono: '',
+              notice: ''
             }
           }
         };
@@ -1334,6 +1540,9 @@
 
       let state = loadState();
       let editingBaseDay = '1';
+      let selectedBasePeriodIdx = 0;
+      let selectedHwIdx = 0;
+      let selectedMotiIdx = 0;
       let toastTimer = null;
 
       /* Firebase 初期化＆リアルタイム同期状態 */
@@ -1358,8 +1567,16 @@
         ['sync-status-teacher', 'sync-status-settings'].forEach((id) => {
           const el = document.getElementById(id);
           if (!el) return;
-          el.className = 'sync-badge is-' + mode;
-          el.textContent = label;
+          el.querySelectorAll('.sync-pill').forEach((pill) => {
+            const pMode = pill.getAttribute('data-sync-mode');
+            const isActive = pMode === mode;
+            pill.classList.toggle('is-active', isActive);
+            if (isActive && label && pMode === 'error') {
+              pill.textContent = label;
+            } else if (pMode === 'error') {
+              pill.textContent = '同期エラー';
+            }
+          });
         });
       }
 
@@ -1465,7 +1682,7 @@
         const classRef = db.collection('classes').doc(classMeta.classId);
 
         unsubscribeClassDoc = classRef.onSnapshot((snap) => {
-          if (!snap.exists) return;
+          if (!snap.exists || snap.metadata.hasPendingWrites) return;
           const remote = snap.data() || {};
           if (remote.settings) {
             isApplyingRemote = true;
@@ -1474,7 +1691,11 @@
             const v = document.body.getAttribute('data-view');
             if (v === 'student') renderStudentScreen();
             if (v === 'teacher') renderTeacherScreen();
-            if (v === 'settings') renderSettingsScreen();
+            if (v === 'settings') {
+              const activeEl = document.activeElement;
+              const isTyping = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA');
+              if (!isTyping) renderSettingsScreen();
+            }
             isApplyingRemote = false;
           }
           setSyncStatus('online', 'オンライン同期済');
@@ -1495,7 +1716,7 @@
 
         const dayRef = db.collection('classes').doc(classMeta.classId).collection('days').doc(dateISO);
         unsubscribeDayDoc = dayRef.onSnapshot((snap) => {
-          if (!snap.exists) return;
+          if (!snap.exists || snap.metadata.hasPendingWrites) return;
           const remote = snap.data() || {};
           isApplyingRemote = true;
           state.entries[dateISO] = {
@@ -1504,12 +1725,18 @@
               ? remote.periods
               : getEntryForDate(dateISO).periods,
             homework: typeof remote.homework === 'string' ? remote.homework : '',
-            notice: typeof remote.notice === 'string' ? remote.notice : ''
+            motimono: typeof remote.motimono === 'string' ? remote.motimono : '',
+            notice: typeof remote.notice === 'string' ? remote.notice : '',
+            noticeRed: Boolean(remote.noticeRed)
           };
           saveLocalOnly();
           const v = document.body.getAttribute('data-view');
           if (v === 'student') renderStudentScreen();
-          if (v === 'teacher') renderTeacherScreen();
+          if (v === 'teacher') {
+            const activeEl = document.activeElement;
+            const isTyping = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA');
+            if (!isTyping) renderTeacherScreen();
+          }
           isApplyingRemote = false;
           setSyncStatus('online', 'オンライン同期済');
         }, (err) => {
@@ -1539,7 +1766,9 @@
               sameAsBase: Boolean(entry.sameAsBase),
               periods: entry.periods,
               homework: entry.homework || '',
+              motimono: entry.motimono || '',
               notice: entry.notice || '',
+              noticeRed: Boolean(entry.noticeRed),
               updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
             }, { merge: true });
 
@@ -1548,7 +1777,7 @@
             console.error('Firestore save error:', err);
             setSyncStatus('error', '同期エラー（コード確認）');
           }
-        }, 450);
+        }, 900);
       }
 
       function showToast(msg) {
@@ -1603,10 +1832,45 @@
             sameAsBase: Boolean(state.settings.defaultSameAsBase),
             periods: getBasePeriodsForWeekday(parts.weekdayIndex),
             homework: '',
-            notice: ''
+            motimono: '',
+            notice: '',
+            noticeRed: false
           };
         }
         return state.entries[dateISO];
+      }
+
+      function splitLegacyHomeworkAndMotimono(entry) {
+        const hwRaw = String(entry.homework || '');
+        const motiRaw = String(entry.motimono || '');
+        const hwLines = [];
+        const motiLines = [];
+        hwRaw.split('\n').forEach((raw) => {
+          const line = raw.trim();
+          if (!line) return;
+          if (/^(?:\[(?:赤|あか)\]\s*)?(?:\[も\]|も[\s　]+)/.test(line)) {
+            motiLines.push(line.replace(/^(\[(?:赤|あか)\]\s*)?(?:\[も\]|も[\s　]+)\s*/, '$1'));
+          } else {
+            hwLines.push(line.replace(/^(\[(?:赤|あか)\]\s*)?(?:\[し\]|し[\s　]+)\s*/, '$1'));
+          }
+        });
+        motiRaw.split('\n').forEach((raw) => {
+          const line = raw.trim();
+          if (!line) return;
+          motiLines.push(line.replace(/^(\[(?:赤|あか)\]\s*)?(?:\[も\]|も[\s　]+)\s*/, '$1'));
+        });
+        return { hwLines, motiLines };
+      }
+
+      function autoFitRowText(rowEl, minSize) {
+        if (!rowEl || !rowEl.textContent.trim()) return;
+        const baseSize = parseFloat(window.getComputedStyle(rowEl).fontSize) || 25;
+        let size = baseSize;
+        const limit = minSize || 13;
+        while (rowEl.scrollWidth > rowEl.clientWidth && size > limit) {
+          size -= 1;
+          rowEl.style.fontSize = size + 'px';
+        }
       }
 
       function shiftDate(dateISO, deltaDays) {
@@ -1635,7 +1899,6 @@
         let line = String(rawLine || '').trim();
         if (!line) return '';
 
-        // 行頭の [赤] または [あか] を判定
         let isRed = false;
         const redMatch = line.match(/^\[(赤|あか)\]\s*(.*)$/);
         if (redMatch) {
@@ -1645,13 +1908,11 @@
 
         const wrapRed = (html) => (isRed ? `<span class="text-red" style="display:inline-flex; align-items:center;">${html}</span>` : html);
 
-        // [し] [も] [れ] [じ] 形式
         const bracketMatch = line.match(/^\[([しもれじ])\]\s*(.*)$/);
         if (bracketMatch) {
           return wrapRed(`<span class="circle-mark">${escapeHtml(bracketMatch[1])}</span><span>${formatInlineRed(escapeHtml(bracketMatch[2]))}</span>`);
         }
 
-        // 先頭に「し 」「も 」「れ 」「じ 」形式
         const spaceMatch = line.match(/^([しもれじ])[\s　]+(.*)$/);
         if (spaceMatch) {
           return wrapRed(`<span class="circle-mark">${escapeHtml(spaceMatch[1])}</span><span>${formatInlineRed(escapeHtml(spaceMatch[2]))}</span>`);
@@ -1680,7 +1941,6 @@
         const sameCheck = document.getElementById('input-same-as-base');
         const scheduleTable = document.getElementById('teacher-schedule-table');
         const tbody = document.getElementById('teacher-schedule-body');
-        const hwEl = document.getElementById('input-homework');
         const noticeEl = document.getElementById('input-notice');
 
         const parts = getDateParts(state.activeDate);
@@ -1694,17 +1954,27 @@
         if (tbody) {
           tbody.innerHTML = '';
           for (let i = 0; i < 6; i++) {
-            const p = entry.periods[i] || { subject: '', prep: '' };
+            const p = entry.periods[i] || { subject: '', prep: '', subjectRed: false, prepRed: false };
             const tr = document.createElement('tr');
             tr.innerHTML = `
               <td style="text-align:center; font-weight:800; color:var(--note-blue);">${i + 1}</td>
-              <td><input type="text" data-p-idx="${i}" data-p-field="subject" value="${escapeHtml(p.subject)}" placeholder="例：算数" /></td>
-              <td><input type="text" data-p-idx="${i}" data-p-field="prep" value="${escapeHtml(p.prep)}" placeholder="例：コンパス" /></td>
+              <td>
+                <div class="input-with-red">
+                  <input type="text" data-p-idx="${i}" data-p-field="subject" value="${escapeHtml(p.subject)}" placeholder="例：算数" />
+                  <label class="red-toggle"><input type="checkbox" data-p-idx="${i}" data-p-red="subjectRed" ${p.subjectRed ? 'checked' : ''} />赤</label>
+                </div>
+              </td>
+              <td>
+                <div class="input-with-red">
+                  <input type="text" data-p-idx="${i}" data-p-field="prep" value="${escapeHtml(p.prep)}" placeholder="例：コンパス" />
+                  <label class="red-toggle"><input type="checkbox" data-p-idx="${i}" data-p-red="prepRed" ${p.prepRed ? 'checked' : ''} />赤</label>
+                </div>
+              </td>
             `;
             tbody.appendChild(tr);
           }
 
-          tbody.querySelectorAll('input').forEach((inp) => {
+          tbody.querySelectorAll('input[type="text"]').forEach((inp) => {
             inp.addEventListener('input', (e) => {
               const idx = Number(e.target.getAttribute('data-p-idx'));
               const field = e.target.getAttribute('data-p-field');
@@ -1714,20 +1984,85 @@
               saveState();
             });
           });
+
+          tbody.querySelectorAll('input[type="checkbox"][data-p-red]').forEach((chk) => {
+            chk.addEventListener('change', (e) => {
+              const idx = Number(e.target.getAttribute('data-p-idx'));
+              const field = e.target.getAttribute('data-p-red');
+              const cur = getEntryForDate(state.activeDate);
+              if (!cur.periods[idx]) cur.periods[idx] = { subject: '', prep: '' };
+              cur.periods[idx][field] = Boolean(e.target.checked);
+              saveState();
+            });
+          });
         }
 
-        if (hwEl) hwEl.value = entry.homework || '';
+        const hwLines = String(entry.homework || '').split('\n');
+        for (let i = 0; i < 4; i++) {
+          const el = document.getElementById(`input-hw-${i}`);
+          const redEl = document.getElementById(`input-hw-red-${i}`);
+          const raw = hwLines[i] || '';
+          const m = raw.match(/^\[(赤|あか)\]\s*(.*)$/);
+          if (el) el.value = m ? m[2] : raw;
+          if (redEl) redEl.checked = Boolean(m);
+        }
+        const motiLines = String(entry.motimono || '').split('\n');
+        for (let i = 0; i < 2; i++) {
+          const el = document.getElementById(`input-moti-${i}`);
+          const redEl = document.getElementById(`input-moti-red-${i}`);
+          const raw = motiLines[i] || '';
+          const m = raw.match(/^\[(赤|あか)\]\s*(.*)$/);
+          if (el) el.value = m ? m[2] : raw;
+          if (redEl) redEl.checked = Boolean(m);
+        }
         if (noticeEl) noticeEl.value = entry.notice || '';
+        const noticeRedEl = document.getElementById('input-notice-red');
+        if (noticeRedEl) noticeRedEl.checked = Boolean(entry.noticeRed);
       }
 
       /* 児童・電子黒板用画面の描画 */
       function renderStudentScreen() {
         const parts = getDateParts(state.activeDate);
         const entry = getEntryForDate(state.activeDate);
+        const isHira = Boolean(state.settings.hiraganaMode);
 
         document.getElementById('out-month').textContent = parts.month;
         document.getElementById('out-day').textContent = parts.day;
-        document.getElementById('out-weekday').textContent = parts.weekdayJP;
+        document.getElementById('out-weekday').textContent = isHira
+          ? (WEEKDAYS_HIRAGANA_MAP[parts.weekdayJP] || parts.weekdayJP)
+          : parts.weekdayJP;
+
+        // 見出しのひらがな切替
+        const unitEls = document.querySelectorAll('.note-header-left .date-unit');
+        if (unitEls.length >= 3) {
+          unitEls[0].textContent = isHira ? 'がつ' : '月';
+          unitEls[1].textContent = isHira ? 'にち' : '日';
+          unitEls[2].textContent = isHira ? 'ようび' : '曜日';
+        }
+        const weatherSpan = document.querySelector('.weather-box > span');
+        if (weatherSpan) weatherSpan.textContent = isHira ? 'てんき' : '天気';
+
+        const vertLabel = document.querySelector('.vertical-label');
+        if (vertLabel) {
+          const chars = isHira ? ['あ', 'し', 'た', 'の', 'よ', 'て', 'い'] : ['明', '日', 'の', '予', '定'];
+          vertLabel.style.fontSize = isHira ? '16px' : '20px';
+          vertLabel.innerHTML = chars.map((c) => `<span>${c}</span>`).join('');
+        }
+
+        const thEls = document.querySelectorAll('.note-table thead th');
+        if (thEls.length >= 3) {
+          thEls[0].textContent = isHira ? 'じかん' : '時間';
+          thEls[1].textContent = isHira ? 'きょうか' : '教科';
+          thEls[2].textContent = isHira ? 'がくしゅう・じゅんび' : '学習・準備';
+        }
+
+        const rightHeaderSpan = document.querySelector('.note-header-right > span:first-child');
+        if (rightHeaderSpan) rightHeaderSpan.textContent = isHira ? 'れんらくじこう' : '連絡事項';
+
+        const hiraBtn = document.getElementById('bar-hiragana-toggle');
+        if (hiraBtn) {
+          hiraBtn.textContent = isHira ? '表示：ひらがな' : '表示：漢字';
+        }
 
         const spread = document.getElementById('notebook-spread');
         if (spread) {
@@ -1763,8 +2098,8 @@
               const p = entry.periods[i] || { subject: '', prep: '' };
               tr.innerHTML = `
                 <td class="cell-period">${i + 1}</td>
-                <td class="cell-subject">${escapeHtml(p.subject)}</td>
-                <td class="cell-prep">${escapeHtml(p.prep)}</td>
+                <td class="cell-subject${p.subjectRed ? ' text-red' : ''}">${escapeHtml(toHiraganaSubject(p.subject))}</td>
+                <td class="cell-prep${p.prepRed ? ' text-red' : ''}">${escapeHtml(p.prep)}</td>
               `;
             }
             tbody.appendChild(tr);
@@ -1773,18 +2108,64 @@
 
         // 左下：宿題・持ちもの（ちょうど4行）
         const hwWrap = document.getElementById('out-homework-rows');
+        let overflowMotiLines = [];
         if (hwWrap) {
-          const hwLines = String(entry.homework || '')
-            .split('\n')
-            .map((s) => s.trim())
-            .filter(Boolean);
+          const { hwLines, motiLines } = splitLegacyHomeworkAndMotimono(entry);
+          const isHwFull = hwLines.length >= 4;
+          const combined = [];
+          hwLines.forEach((line, idx) => {
+            combined.push({ kind: 'hw', line, showMark: idx === 0 });
+          });
+          if (motiLines.length > 0) {
+            if (isHwFull) {
+              overflowMotiLines = motiLines.slice(0, 2);
+            } else {
+              combined.push({
+                kind: 'moti',
+                items: motiLines,
+                showMark: true
+              });
+            }
+          }
+
           hwWrap.innerHTML = '';
+          const fitRows = [];
           for (let i = 0; i < 4; i++) {
             const div = document.createElement('div');
-            div.className = 'note-hw-row';
-            div.innerHTML = hwLines[i] ? formatCircledLine(hwLines[i]) : '';
+            const item = combined[i];
+            div.className = item && item.kind === 'moti' ? 'note-hw-row is-motimono' : 'note-hw-row';
+            if (item) {
+              const mark = item.kind === 'hw' ? 'し' : 'も';
+              const badgeHtml = item.showMark
+                ? `<span class="circle-mark">${mark}</span>`
+                : `<span class="circle-mark-spacer"></span>`;
+              if (item.kind === 'moti') {
+                const partsHtml = item.items.map((raw) => {
+                  const m = raw.match(/^\[(赤|あか)\]\s*(.*)$/);
+                  const isRed = Boolean(m);
+                  const txt = formatInlineRed(escapeHtml((m ? m[2] : raw).trim()));
+                  return isRed ? `<span class="text-red">${txt}</span>` : `<span>${txt}</span>`;
+                }).join('・');
+                div.innerHTML = `${badgeHtml}<span>${partsHtml}</span>`;
+                fitRows.push(div);
+              } else {
+                let lineText = item.line;
+                let isRed = false;
+                const redMatch = lineText.match(/^\[(赤|あか)\]\s*(.*)$/);
+                if (redMatch) {
+                  isRed = true;
+                  lineText = redMatch[2].trim();
+                }
+                const innerHtml = `${badgeHtml}<span>${formatInlineRed(escapeHtml(lineText))}</span>`;
+                div.innerHTML = isRed
+                  ? `<span class="text-red" style="display:inline-flex; align-items:center;">${innerHtml}</span>`
+                  : innerHtml;
+                fitRows.push(div);
+              }
+            }
             hwWrap.appendChild(div);
           }
+          fitRows.forEach((rowEl) => autoFitRowText(rowEl, 13));
         }
 
         // 右半分：連絡事項（11行の点線・長い文は自動で次の行へ折り返し）
@@ -1795,12 +2176,36 @@
             .map((s) => s.trim())
             .filter(Boolean);
           const content = document.createElement('div');
-          content.className = 'note-notice-content';
+          content.className = 'note-notice-content' + (entry.noticeRed ? ' text-red' : '');
           content.innerHTML = noticeLines
             .map((line) => `<div class="note-notice-line">${formatCircledLine(line)}</div>`)
             .join('');
           noticeWrap.innerHTML = '';
           noticeWrap.appendChild(content);
+
+          // 宿題が4つ埋まっている場合は、持ちものを右ページの下から4行目・3行目に表示
+          if (overflowMotiLines.length > 0) {
+            const overflowBox = document.createElement('div');
+            overflowBox.className = 'note-notice-moti-overflow';
+            const motiFitRows = [];
+            overflowMotiLines.forEach((raw, idx) => {
+              const m = raw.match(/^\[(赤|あか)\]\s*(.*)$/);
+              const isRed = Boolean(m);
+              const txt = formatInlineRed(escapeHtml((m ? m[2] : raw).trim()));
+              const badgeHtml = idx === 0
+                ? `<span class="circle-mark">も</span>`
+                : `<span class="circle-mark-spacer"></span>`;
+              const row = document.createElement('div');
+              row.className = 'note-notice-moti-row';
+              row.innerHTML = isRed
+                ? `<span class="text-red" style="display:inline-flex; align-items:center;">${badgeHtml}<span>${txt}</span></span>`
+                : `${badgeHtml}<span>${txt}</span>`;
+              overflowBox.appendChild(row);
+              motiFitRows.push(row);
+            });
+            noticeWrap.appendChild(overflowBox);
+            motiFitRows.forEach((rowEl) => autoFitRowText(rowEl, 13));
+          }
         }
 
         updateClassMetaUI();
@@ -1828,6 +2233,9 @@
           }
 
           tbody.querySelectorAll('input').forEach((inp) => {
+            inp.addEventListener('focus', (e) => {
+              selectedBasePeriodIdx = Number(e.target.getAttribute('data-b-idx'));
+            });
             inp.addEventListener('input', (e) => {
               const idx = Number(e.target.getAttribute('data-b-idx'));
               const field = e.target.getAttribute('data-b-field');
@@ -1842,6 +2250,8 @@
 
         const defaultSame = document.getElementById('setting-default-same-as-base');
         if (defaultSame) defaultSame.checked = Boolean(state.settings.defaultSameAsBase);
+        const hiraCheck = document.getElementById('setting-hiragana-mode');
+        if (hiraCheck) hiraCheck.checked = Boolean(state.settings.hiraganaMode);
         updateClassMetaUI();
       }
 
@@ -1866,13 +2276,36 @@
             btn.className = 'chip-btn';
             btn.textContent = text;
             btn.addEventListener('click', () => {
-              const ta = document.getElementById('input-homework');
-              const cur = ta.value.trim();
-              ta.value = cur ? `${cur}\n${text}` : text;
-              getEntryForDate(state.activeDate).homework = ta.value;
+              const el = document.getElementById(`input-hw-${selectedHwIdx}`);
+              if (!el) return;
+              el.value = el.value.trim() ? `${el.value} ${text}`.trim() : text;
+              const entry = getEntryForDate(state.activeDate);
+              entry.homework = [0, 1, 2, 3].map((i) => (document.getElementById(`input-hw-${i}`)?.value || '').trim()).filter(Boolean).join('\n');
               saveState();
+              el.focus();
             });
             hwChips.appendChild(btn);
+          });
+        }
+
+        const motiChips = document.getElementById('motimono-chips');
+        if (motiChips) {
+          motiChips.innerHTML = '';
+          MOTIMONO_CHIPS.forEach((text) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'chip-btn';
+            btn.textContent = text;
+            btn.addEventListener('click', () => {
+              const el = document.getElementById(`input-moti-${selectedMotiIdx}`);
+              if (!el) return;
+              el.value = el.value.trim() ? `${el.value} ${text}`.trim() : text;
+              const entry = getEntryForDate(state.activeDate);
+              entry.motimono = [0, 1].map((i) => (document.getElementById(`input-moti-${i}`)?.value || '').trim()).filter(Boolean).join('\n');
+              saveState();
+              el.focus();
+            });
+            motiChips.appendChild(btn);
           });
         }
 
@@ -1894,17 +2327,45 @@
             noticeChips.appendChild(btn);
           });
         }
+
+        const baseSubjectChips = document.getElementById('base-subject-chips');
+        if (baseSubjectChips) {
+          baseSubjectChips.innerHTML = '';
+          const setBaseSubject = (val) => {
+            if (!Array.isArray(state.settings.baseTimetable[editingBaseDay])) {
+              state.settings.baseTimetable[editingBaseDay] = emptyPeriods();
+            }
+            const idx = Math.max(0, Math.min(5, selectedBasePeriodIdx));
+            state.settings.baseTimetable[editingBaseDay][idx].subject = val;
+            selectedBasePeriodIdx = idx < 5 ? idx + 1 : 0;
+            saveState();
+            renderSettingsScreen();
+          };
+          SUBJECT_CHIPS.forEach((label) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'chip-btn';
+            btn.textContent = label;
+            btn.addEventListener('click', () => setBaseSubject(label));
+            baseSubjectChips.appendChild(btn);
+          });
+        }
       }
 
       /* イベント登録 */
       function bindEvents() {
         // ナビゲーション
-        document.getElementById('btn-nav-teacher').addEventListener('click', () => switchView('teacher'));
-        document.getElementById('btn-nav-student').addEventListener('click', () => switchView('student'));
-        document.getElementById('btn-nav-settings').addEventListener('click', () => switchView('settings'));
-        document.getElementById('btn-set-teacher').addEventListener('click', () => switchView('teacher'));
-        document.getElementById('btn-set-student').addEventListener('click', () => switchView('student'));
-        document.getElementById('btn-go-student-main').addEventListener('click', () => switchView('student'));
+        const onClick = (id, fn) => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener('click', fn);
+        };
+        onClick('btn-nav-teacher', () => switchView('teacher'));
+        onClick('btn-nav-student', () => switchView('student'));
+        onClick('btn-nav-settings', () => switchView('settings'));
+        onClick('btn-set-teacher', () => switchView('teacher'));
+        onClick('btn-set-student', () => switchView('student'));
+        onClick('btn-go-student-main', () => switchView('student'));
+        onClick('btn-go-student-bottom', () => switchView('student'));
 
         // 日付変更
         const inputDateEl = document.getElementById('input-date');
@@ -1938,14 +2399,54 @@
           renderTeacherScreen();
         });
 
-        // 宿題・連絡事項テキストエリア
-        document.getElementById('input-homework').addEventListener('input', (e) => {
-          getEntryForDate(state.activeDate).homework = e.target.value;
+        // 宿題・持ちもの・連絡事項入力欄
+        function syncHwFromInputs() {
+          const lines = [0, 1, 2, 3].map((i) => {
+            const val = (document.getElementById(`input-hw-${i}`)?.value || '').trim();
+            if (!val) return '';
+            const isRed = Boolean(document.getElementById(`input-hw-red-${i}`)?.checked);
+            return isRed ? `[赤] ${val}` : val;
+          }).filter(Boolean);
+          getEntryForDate(state.activeDate).homework = lines.join('\n');
           saveState();
+        }
+        [0, 1, 2, 3].forEach((i) => {
+          const el = document.getElementById(`input-hw-${i}`);
+          if (el) {
+            el.addEventListener('focus', () => { selectedHwIdx = i; });
+            el.addEventListener('input', syncHwFromInputs);
+          }
+          const redEl = document.getElementById(`input-hw-red-${i}`);
+          if (redEl) redEl.addEventListener('change', syncHwFromInputs);
+        });
+
+        function syncMotiFromInputs() {
+          const lines = [0, 1].map((i) => {
+            const val = (document.getElementById(`input-moti-${i}`)?.value || '').trim();
+            if (!val) return '';
+            const isRed = Boolean(document.getElementById(`input-moti-red-${i}`)?.checked);
+            return isRed ? `[赤] ${val}` : val;
+          }).filter(Boolean);
+          getEntryForDate(state.activeDate).motimono = lines.join('\n');
+          saveState();
+        }
+        [0, 1].forEach((i) => {
+          const el = document.getElementById(`input-moti-${i}`);
+          if (el) {
+            el.addEventListener('focus', () => { selectedMotiIdx = i; });
+            el.addEventListener('input', syncMotiFromInputs);
+          }
+          const redEl = document.getElementById(`input-moti-red-${i}`);
+          if (redEl) redEl.addEventListener('change', syncMotiFromInputs);
         });
 
         document.getElementById('input-notice').addEventListener('input', (e) => {
           getEntryForDate(state.activeDate).notice = e.target.value;
+          saveState();
+        });
+
+        document.getElementById('input-notice-red').addEventListener('change', (e) => {
+          getEntryForDate(state.activeDate).noticeRed = Boolean(e.target.checked);
           saveState();
         });
 
@@ -1962,13 +2463,18 @@
           saveState();
         });
 
+        document.getElementById('setting-hiragana-mode').addEventListener('change', (e) => {
+          state.settings.hiraganaMode = Boolean(e.target.checked);
+          saveState();
+        });
+
         // JSON書き出し
         document.getElementById('btn-export-json').addEventListener('click', () => {
           const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = `renraku_note_backup_${getTodayISO()}.json`;
+          a.download = `renraku_note_${state.activeDate}.json`;
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
@@ -2041,7 +2547,8 @@
         tabJoin.addEventListener('click', () => { modalMode = 'join'; syncModalModeUI(); });
         tabCreate.addEventListener('click', () => { modalMode = 'create'; syncModalModeUI(); });
         roleSelect.addEventListener('change', syncModalModeUI);
-        document.getElementById('btn-open-class-modal').addEventListener('click', openClassModal);
+        const btnOpenClassModal = document.getElementById('btn-open-class-modal');
+        if (btnOpenClassModal) btnOpenClassModal.addEventListener('click', openClassModal);
         document.getElementById('btn-close-class-modal').addEventListener('click', closeClassModal);
 
         document.getElementById('btn-modal-local-only').addEventListener('click', () => {
@@ -2094,7 +2601,8 @@
         });
 
         // 電子黒板用URLコピー
-        document.getElementById('btn-copy-student-url').addEventListener('click', () => {
+        const btnCopyStudentUrl = document.getElementById('btn-copy-student-url');
+        if (btnCopyStudentUrl) btnCopyStudentUrl.addEventListener('click', () => {
           const base = window.location.origin + window.location.pathname;
           const url = classMeta.classId ? `${base}?c=${encodeURIComponent(classMeta.classId)}&view=student` : `${base}?view=student`;
           const ta = document.createElement('textarea');
@@ -2134,6 +2642,12 @@
           state.activeDate = shiftDate(state.activeDate, 1);
           saveState();
           subscribeFirestoreDay(state.activeDate);
+          renderStudentScreen();
+        });
+        const barHiraganaToggle = document.getElementById('bar-hiragana-toggle');
+        if (barHiraganaToggle) barHiraganaToggle.addEventListener('click', () => {
+          state.settings.hiraganaMode = !state.settings.hiraganaMode;
+          saveState();
           renderStudentScreen();
         });
         document.getElementById('bar-font-toggle').addEventListener('click', () => {
@@ -2192,7 +2706,7 @@
         subscribeFirestoreClass();
       }
 
-      const initialView = urlParams.view || (classMeta.role === 'student' ? 'student' : 'teacher');
+      const initialView = urlParams.view || 'student';
       switchView(initialView);
     })();
   </script>
