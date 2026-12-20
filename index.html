@@ -1373,6 +1373,7 @@
 
       const STORAGE_KEY = 'renraku_note_v5_data';
       const CLASS_META_KEY = 'renraku_note_class_meta_v1';
+      const PUBLIC_BASE_URL = 'https://xxinhiroshima.github.io/renraku/';
       const WEEKDAYS_JP = ['日', '月', '火', '水', '木', '金', '土'];
 
       const HW_CHIPS = [
@@ -2603,8 +2604,9 @@
         // 電子黒板用URLコピー
         const btnCopyStudentUrl = document.getElementById('btn-copy-student-url');
         if (btnCopyStudentUrl) btnCopyStudentUrl.addEventListener('click', () => {
-          const base = window.location.origin + window.location.pathname;
-          const url = classMeta.classId ? `${base}?c=${encodeURIComponent(classMeta.classId)}&view=student` : `${base}?view=student`;
+          const url = classMeta.classId
+            ? `${PUBLIC_BASE_URL}#${encodeURIComponent(classMeta.classId)}`
+            : PUBLIC_BASE_URL;
           const ta = document.createElement('textarea');
           ta.value = url;
           document.body.appendChild(ta);
