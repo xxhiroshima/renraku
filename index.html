@@ -97,6 +97,11 @@
       border-color: #94a3b8;
     }
 
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
     .btn-primary {
       background: var(--note-blue);
       border-color: var(--note-blue);
@@ -887,24 +892,6 @@
     }
 
     /* 同期ステータスバッジ */
-    .sync-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #475569;
-    }
-    .sync-badge.is-local { background: #f1f5f9; border-color: #cbd5e1; color: #475569; }
-    .sync-badge.is-syncing { background: #fef9c3; border-color: #fde047; color: #854d0e; }
-    .sync-badge.is-online { background: #dcfce7; border-color: #86efac; color: #166534; }
-    .sync-badge.is-error { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
-
-    /* 4つの同期ステータスバッジを常時表示（該当のみ点灯・他はグレー） */
     .sync-badge-group {
       display: inline-flex;
       align-items: center;
@@ -1215,6 +1202,7 @@
       <button id="bar-font-toggle" type="button" class="bar-btn">文字：標準</button>
       <button id="bar-fullscreen" type="button" class="bar-btn">全画面</button>
       <button id="bar-print" type="button" class="bar-btn">印刷</button>
+      <button id="bar-open-settings" type="button" class="bar-btn">設定</button>
       <button id="bar-hide-menu" type="button" class="bar-btn">閉じる</button>
     </div>
   </section>
@@ -1266,7 +1254,7 @@
       </div>
 
       <!-- 2. 基本時間割の登録 -->
-      <div class="card">
+      <div class="card" id="settings-base-card">
         <div class="card-title">
           <span>2. 基本時間割の登録</span>
         </div>
@@ -1701,9 +1689,31 @@
         const clsEl = document.getElementById('setting-current-class');
         const modeEl = document.getElementById('setting-current-mode');
         const badgeEl = document.getElementById('out-class-badge');
+        const isStudentOnly = classMeta.role === 'student';
         if (clsEl) clsEl.textContent = classMeta.classId || '未設定（この端末のみ）';
-        if (modeEl) modeEl.textContent = classMeta.role === 'student' ? '電子黒板用（表示のみ）' : '先生用（編集）';
+        if (modeEl) modeEl.textContent = isStudentOnly ? '電子黒板用（表示のみ）' : '先生用（編集）';
         if (badgeEl) badgeEl.textContent = classMeta.classId ? classMeta.classId : '';
+
+        // 電子黒板用端末では「先生用（入力）」ボタンを非表示にする
+        ['bar-back-teacher', 'btn-nav-teacher', 'btn-set-teacher'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.style.display = isStudentOnly ? 'none' : '';
+        });
+
+        // 設定画面の編集系操作は電子黒板用端末では無効化（Android 8.0対応のため ?. を使用しない）
+        const baseCard = document.getElementById('settings-base-card');
+        if (baseCard) {
+          baseCard.querySelectorAll('input, button.chip-btn').forEach((el) => {
+            if (el.id === 'setting-hiragana-mode') return;
+            el.disabled = isStudentOnly;
+          });
+        }
+        const btnImport = document.getElementById('input-import-json');
+        if (btnImport) btnImport.disabled = isStudentOnly;
+        const btnReset = document.getElementById('btn-reset-all');
+        if (btnReset) btnReset.disabled = isStudentOnly;
+        const btnDiagForceSave = document.getElementById('btn-diag-force-save');
+        if (btnDiagForceSave) btnDiagForceSave.disabled = isStudentOnly;
       }
 
       function stopFirestoreListeners() {
@@ -1864,6 +1874,7 @@
 
       function saveState() {
         saveLocalOnly();
+        if (classMeta.role !== 'teacher') return;
         scheduleRemoteSync();
       }
 
@@ -1984,6 +1995,10 @@
 
       /* 画面切替 */
       function switchView(view) {
+        if (view === 'teacher' && classMeta.role === 'student') {
+          showToast('電子黒板用端末では入力画面を開けません（設定から役割を変更してください）');
+          view = 'student';
+        }
         document.body.setAttribute('data-view', view);
         if (view === 'teacher') {
           renderTeacherScreen();
@@ -2301,6 +2316,7 @@
               selectedBasePeriodIdx = Number(e.target.getAttribute('data-b-idx'));
             });
             inp.addEventListener('input', (e) => {
+              if (classMeta.role === 'student') return;
               const idx = Number(e.target.getAttribute('data-b-idx'));
               const field = e.target.getAttribute('data-b-field');
               if (!Array.isArray(state.settings.baseTimetable[editingBaseDay])) {
@@ -2344,7 +2360,10 @@
               if (!el) return;
               el.value = el.value.trim() ? `${el.value} ${text}`.trim() : text;
               const entry = getEntryForDate(state.activeDate);
-              entry.homework = [0, 1, 2, 3].map((i) => (document.getElementById(`input-hw-${i}`)?.value || '').trim()).filter(Boolean).join('\n');
+              entry.homework = [0, 1, 2, 3].map((i) => {
+                const inp = document.getElementById(`input-hw-${i}`);
+                return inp ? inp.value.trim() : '';
+              }).filter(Boolean).join('\n');
               saveState();
               el.focus();
             });
@@ -2365,7 +2384,10 @@
               if (!el) return;
               el.value = el.value.trim() ? `${el.value} ${text}`.trim() : text;
               const entry = getEntryForDate(state.activeDate);
-              entry.motimono = [0, 1].map((i) => (document.getElementById(`input-moti-${i}`)?.value || '').trim()).filter(Boolean).join('\n');
+              entry.motimono = [0, 1].map((i) => {
+                const inp = document.getElementById(`input-moti-${i}`);
+                return inp ? inp.value.trim() : '';
+              }).filter(Boolean).join('\n');
               saveState();
               el.focus();
             });
@@ -2396,6 +2418,7 @@
         if (baseSubjectChips) {
           baseSubjectChips.innerHTML = '';
           const setBaseSubject = (val) => {
+            if (classMeta.role === 'student') return;
             if (!Array.isArray(state.settings.baseTimetable[editingBaseDay])) {
               state.settings.baseTimetable[editingBaseDay] = emptyPeriods();
             }
@@ -2489,9 +2512,11 @@
         // 宿題・持ちもの・連絡事項入力欄
         function syncHwFromInputs() {
           const lines = [0, 1, 2, 3].map((i) => {
-            const val = (document.getElementById(`input-hw-${i}`)?.value || '').trim();
+            const inp = document.getElementById(`input-hw-${i}`);
+            const val = inp ? inp.value.trim() : '';
             if (!val) return '';
-            const isRed = Boolean(document.getElementById(`input-hw-red-${i}`)?.checked);
+            const redInp = document.getElementById(`input-hw-red-${i}`);
+            const isRed = Boolean(redInp && redInp.checked);
             return isRed ? `[赤] ${val}` : val;
           }).filter(Boolean);
           getEntryForDate(state.activeDate).homework = lines.join('\n');
@@ -2509,9 +2534,11 @@
 
         function syncMotiFromInputs() {
           const lines = [0, 1].map((i) => {
-            const val = (document.getElementById(`input-moti-${i}`)?.value || '').trim();
+            const inp = document.getElementById(`input-moti-${i}`);
+            const val = inp ? inp.value.trim() : '';
             if (!val) return '';
-            const isRed = Boolean(document.getElementById(`input-moti-red-${i}`)?.checked);
+            const redInp = document.getElementById(`input-moti-red-${i}`);
+            const isRed = Boolean(redInp && redInp.checked);
             return isRed ? `[赤] ${val}` : val;
           }).filter(Boolean);
           getEntryForDate(state.activeDate).motimono = lines.join('\n');
@@ -2546,6 +2573,7 @@
         });
 
         document.getElementById('setting-default-same-as-base').addEventListener('change', (e) => {
+          if (classMeta.role === 'student') return;
           state.settings.defaultSameAsBase = Boolean(e.target.checked);
           saveState();
         });
@@ -2571,6 +2599,7 @@
 
         // JSON読み込み
         document.getElementById('input-import-json').addEventListener('change', (e) => {
+          if (classMeta.role === 'student') return;
           const file = e.target.files && e.target.files[0];
           if (!file) return;
           const reader = new FileReader();
@@ -2595,6 +2624,7 @@
 
         // 初期化
         document.getElementById('btn-reset-all').addEventListener('click', () => {
+          if (classMeta.role === 'student') return;
           state = createDefaultState();
           saveState();
           renderSettingsScreen();
@@ -2667,6 +2697,24 @@
             return;
           }
 
+          // 既存学級に「先生用」として接続・切替する場合は編集用コードを照合
+          if (firebaseReady && db && modalMode === 'join' && role === 'teacher') {
+            try {
+              const snap = await db.collection('classes').doc(cid).get();
+              if (snap.exists) {
+                const remoteCode = String((snap.data() || {}).editCode || '');
+                if (remoteCode && remoteCode !== code) {
+                  showToast('編集用コードが正しくありません');
+                  return;
+                }
+              }
+            } catch (err) {
+              console.error('verify editCode error:', err);
+              showToast('編集用コードの確認に失敗しました');
+              return;
+            }
+          }
+
           saveClassMeta({ classId: cid, editCode: code, role });
 
           if (firebaseReady && db && modalMode === 'create') {
@@ -2724,18 +2772,26 @@
           studentScreen.classList.remove('menu-open');
         });
         document.getElementById('bar-back-teacher').addEventListener('click', () => {
+          if (classMeta.role === 'student') return;
           studentScreen.classList.remove('menu-open');
           switchView('teacher');
         });
+        const barOpenSettings = document.getElementById('bar-open-settings');
+        if (barOpenSettings) {
+          barOpenSettings.addEventListener('click', () => {
+            studentScreen.classList.remove('menu-open');
+            switchView('settings');
+          });
+        }
         document.getElementById('bar-prev-day').addEventListener('click', () => {
           state.activeDate = shiftDate(state.activeDate, -1);
-          saveState();
+          saveLocalOnly();
           subscribeFirestoreDay(state.activeDate);
           renderStudentScreen();
         });
         document.getElementById('bar-next-day').addEventListener('click', () => {
           state.activeDate = shiftDate(state.activeDate, 1);
-          saveState();
+          saveLocalOnly();
           subscribeFirestoreDay(state.activeDate);
           renderStudentScreen();
         });
@@ -2811,7 +2867,9 @@
         subscribeFirestoreClass();
       }
 
-      const initialView = urlParams.view || 'student';
+      const initialView = (urlParams.view === 'teacher' && classMeta.role === 'student')
+        ? 'student'
+        : (urlParams.view || 'student');
       switchView(initialView);
     })();
   </script>
