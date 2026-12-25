@@ -1073,6 +1073,8 @@
           <span>基本時間割通り（<span class="circle-mark" style="margin-right:2px; font-size:0.85em; width:1.35em; height:1.35em;">じ</span>どおり）</span>
         </label>
 
+        <div class="chip-row" id="teacher-subject-chips"></div>
+
         <div style="overflow-x:auto;">
           <table id="teacher-schedule-table" class="edit-table">
             <thead>
@@ -1550,6 +1552,7 @@
       let state = loadState();
       let editingBaseDay = '1';
       let selectedBasePeriodIdx = 0;
+      let selectedTeacherPeriodIdx = 0;
       let selectedHwIdx = 0;
       let selectedMotiIdx = 0;
       let toastTimer = null;
@@ -2033,6 +2036,9 @@
           }
 
           tbody.querySelectorAll('input[type="text"]').forEach((inp) => {
+            inp.addEventListener('focus', (e) => {
+              selectedTeacherPeriodIdx = Number(e.target.getAttribute('data-p-idx'));
+            });
             inp.addEventListener('input', (e) => {
               const idx = Number(e.target.getAttribute('data-p-idx'));
               const field = e.target.getAttribute('data-p-field');
@@ -2406,6 +2412,29 @@
             btn.textContent = label;
             btn.addEventListener('click', () => setBaseSubject(label));
             baseSubjectChips.appendChild(btn);
+          });
+        }
+
+        const teacherSubjectChips = document.getElementById('teacher-subject-chips');
+        if (teacherSubjectChips) {
+          teacherSubjectChips.innerHTML = '';
+          const setTeacherSubject = (val) => {
+            const entry = getEntryForDate(state.activeDate);
+            if (entry.sameAsBase) return;
+            const idx = Math.max(0, Math.min(5, selectedTeacherPeriodIdx));
+            if (!entry.periods[idx]) entry.periods[idx] = { subject: '', prep: '' };
+            entry.periods[idx].subject = val;
+            selectedTeacherPeriodIdx = idx < 5 ? idx + 1 : 0;
+            saveState();
+            renderTeacherScreen();
+          };
+          SUBJECT_CHIPS.forEach((label) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'chip-btn';
+            btn.textContent = label;
+            btn.addEventListener('click', () => setTeacherSubject(label));
+            teacherSubjectChips.appendChild(btn);
           });
         }
       }
