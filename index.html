@@ -97,11 +97,6 @@
       border-color: #94a3b8;
     }
 
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
     .btn-primary {
       background: var(--note-blue);
       border-color: var(--note-blue);
@@ -372,7 +367,6 @@
 
     /* =================================================================
        児童・電子黒板用「れんらくノート表示」画面
-       紙の連絡ノート（青色罫線・点線・4行・右半分連絡事項）を忠実に再現
        ================================================================= */
     #screen-student {
       position: fixed;
@@ -407,7 +401,6 @@
       overflow: hidden;
     }
 
-    /* 左ページ */
     .note-left {
       display: flex;
       flex-direction: column;
@@ -479,7 +472,6 @@
       background: #ffffff;
     }
 
-    /* 時間割エリア */
     .note-schedule-wrap {
       display: flex;
       height: 432px;
@@ -521,16 +513,10 @@
       background: #ffffff;
     }
 
-    .note-table thead th:last-child {
-      border-right: none;
-    }
-
+    .note-table thead th:last-child { border-right: none; }
     .col-period { width: 52px; }
     .col-subject { width: 146px; }
-
-    .note-table tbody tr {
-      height: 66px;
-    }
+    .note-table tbody tr { height: 66px; }
 
     .note-table tbody td {
       border-bottom: 1.5px solid var(--note-blue);
@@ -539,13 +525,8 @@
       color: var(--text-main);
     }
 
-    .note-table tbody td:last-child {
-      border-right: none;
-    }
-
-    .note-table tbody tr:last-child td {
-      border-bottom: none;
-    }
+    .note-table tbody td:last-child { border-right: none; }
+    .note-table tbody tr:last-child td { border-bottom: none; }
 
     .cell-period {
       text-align: center;
@@ -581,7 +562,6 @@
       color: var(--text-main);
     }
 
-    /* 左下：宿題・持ちもの（ちょうど4行・点線） */
     .note-hw-wrap {
       flex: 1;
       display: grid;
@@ -604,10 +584,6 @@
       text-overflow: clip;
     }
 
-    .note-hw-row.is-motimono {
-      text-overflow: clip;
-    }
-
     .note-hw-row::before {
       content: "";
       position: absolute;
@@ -618,15 +594,9 @@
       background: var(--note-blue);
     }
 
-    .note-hw-row:last-child {
-      border-bottom: none;
-    }
+    .note-hw-row:last-child { border-bottom: none; }
+    .note-hw-row:last-child::before { display: none; }
 
-    .note-hw-row:last-child::before {
-      display: none;
-    }
-
-    /* 右ページ：その他の連絡事項 */
     .note-right {
       display: flex;
       flex-direction: column;
@@ -686,7 +656,6 @@
       transform: translateY(-1px);
     }
 
-    /* 宿題が4つあるときに右ページの下から4行目・3行目へ表示する持ちもの欄 */
     .note-notice-moti-overflow {
       position: absolute;
       left: 0;
@@ -710,24 +679,6 @@
       text-overflow: clip;
     }
 
-    .note-notice-row {
-      display: flex;
-      align-items: center;
-      padding: 0 20px;
-      border-bottom: 1.5px dashed #5d97c8;
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--text-main);
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-    }
-
-    .note-notice-row:last-child {
-      border-bottom: none;
-    }
-
-    /* 丸囲み記号（○し ○も ○れ ○じ） */
     .circle-mark {
       display: inline-flex;
       align-items: center;
@@ -752,23 +703,14 @@
       flex-shrink: 0;
     }
 
-    /* 赤字強調表示 */
-    .text-red {
-      color: #dc2626 !important;
-      font-weight: 800;
-    }
-    .text-red .circle-mark {
-      border-color: #dc2626 !important;
-      color: #dc2626 !important;
-    }
+    .text-red { color: #dc2626 !important; font-weight: 800; }
+    .text-red .circle-mark { border-color: #dc2626 !important; color: #dc2626 !important; }
 
-    /* 文字サイズ切替 */
     .notebook-spread.font-lg .cell-subject { font-size: 45px; }
     .notebook-spread.font-lg .cell-prep { font-size: 37px; }
     .notebook-spread.font-lg .note-hw-row { font-size: 46px; }
     .notebook-spread.font-lg .note-notice-content { font-size: 45px; }
 
-    /* 電子黒板用の控えめヒントと隠しメニューバー */
     .student-hint {
       position: fixed;
       right: 12px;
@@ -782,7 +724,6 @@
       border-radius: 6px;
       cursor: pointer;
       user-select: none;
-      transition: opacity 0.2s ease, background 0.2s ease;
     }
 
     .student-hint:hover {
@@ -809,9 +750,7 @@
       backdrop-filter: blur(8px);
     }
 
-    #screen-student.menu-open .student-bar {
-      display: flex;
-    }
+    #screen-student.menu-open .student-bar { display: flex; }
 
     .bar-btn {
       appearance: none;
@@ -827,16 +766,9 @@
       white-space: nowrap;
     }
 
-    .bar-btn:hover {
-      background: rgba(255, 255, 255, 0.22);
-    }
+    .bar-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .bar-btn.is-primary { background: var(--note-blue); border-color: #60a5fa; }
 
-    .bar-btn.is-primary {
-      background: var(--note-blue);
-      border-color: #60a5fa;
-    }
-
-    /* トースト通知 */
     #toast {
       position: fixed;
       top: 18px;
@@ -853,151 +785,49 @@
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28);
     }
 
-    #toast.is-show {
-      display: block;
-    }
+    #toast.is-show { display: block; }
 
-    /* 印刷レイアウト */
     @media print {
-      @page {
-        size: landscape A4;
-        margin: 8mm;
-      }
-      body {
-        background: #ffffff !important;
-        overflow: visible !important;
-      }
-      #screen-teacher,
-      #screen-settings,
-      .student-bar,
-      .student-hint,
-      #class-modal,
-      #toast {
-        display: none !important;
-      }
-      #screen-student {
-        display: flex !important;
-        position: static !important;
-        width: auto !important;
-        height: auto !important;
-        background: #ffffff !important;
-      }
-      #student-stage {
-        transform: scale(0.82) !important;
-        transform-origin: top left !important;
-      }
-      .notebook-spread {
-        box-shadow: none !important;
-      }
+      @page { size: landscape A4; margin: 8mm; }
+      body { background: #ffffff !important; overflow: visible !important; }
+      #screen-teacher, #screen-settings, .student-bar, .student-hint, #class-modal, #toast { display: none !important; }
+      #screen-student { display: flex !important; position: static !important; width: auto !important; height: auto !important; background: #ffffff !important; }
+      #student-stage { transform: scale(0.82) !important; transform-origin: top left !important; }
+      .notebook-spread { box-shadow: none !important; }
     }
 
-    /* 同期ステータスバッジ */
-    .sync-badge-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .sync-badge-group { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .sync-pill {
-      display: inline-flex;
-      align-items: center;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid #e2e8f0;
-      background: #f1f5f9;
-      color: #94a3b8;
-      opacity: 0.65;
-      transition: all 0.2s ease;
+      display: inline-flex; align-items: center; font-size: 11px; font-weight: 800;
+      padding: 3px 9px; border-radius: 999px; border: 1px solid #e2e8f0;
+      background: #f1f5f9; color: #94a3b8; opacity: 0.65; transition: all 0.2s ease;
     }
-    .sync-pill.is-active {
-      opacity: 1;
-      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.06);
-    }
-    .sync-pill.is-active[data-sync-mode="local"] {
-      background: #e0f2fe;
-      border-color: #38bdf8;
-      color: #0369a1;
-      box-shadow: 0 0 8px rgba(56, 189, 248, 0.45);
-    }
-    .sync-pill.is-active[data-sync-mode="syncing"] {
-      background: #fef9c3;
-      border-color: #eab308;
-      color: #854d0e;
-      box-shadow: 0 0 8px rgba(234, 179, 8, 0.45);
-    }
-    .sync-pill.is-active[data-sync-mode="online"] {
-      background: #dcfce7;
-      border-color: #22c55e;
-      color: #166534;
-      box-shadow: 0 0 8px rgba(34, 197, 94, 0.45);
-    }
-    .sync-pill.is-active[data-sync-mode="error"] {
-      background: #fee2e2;
-      border-color: #ef4444;
-      color: #991b1b;
-      box-shadow: 0 0 8px rgba(239, 68, 68, 0.45);
-    }
+    .sync-pill.is-active { opacity: 1; }
+    .sync-pill.is-active[data-sync-mode="local"] { background: #e0f2fe; border-color: #38bdf8; color: #0369a1; }
+    .sync-pill.is-active[data-sync-mode="syncing"] { background: #fef9c3; border-color: #eab308; color: #854d0e; }
+    .sync-pill.is-active[data-sync-mode="online"] { background: #dcfce7; border-color: #22c55e; color: #166534; }
+    .sync-pill.is-active[data-sync-mode="error"] { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+
     .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(15, 23, 42, 0.48);
-      backdrop-filter: blur(4px);
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      display: none; position: fixed; inset: 0; z-index: 100;
+      background: rgba(15, 23, 42, 0.48); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop.is-open { display: flex; }
     .modal-card {
-      width: 100%;
-      max-width: 480px;
-      background: #ffffff;
-      border-radius: 16px;
-      border: 1px solid var(--border-ui);
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      width: 100%; max-width: 480px; background: #ffffff; border-radius: 16px;
+      border: 1px solid var(--border-ui); box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+      padding: 22px; display: flex; flex-direction: column; gap: 14px;
     }
-    .modal-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: #f1f5f9;
-      padding: 4px;
-      border-radius: 10px;
-    }
+    .modal-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #f1f5f9; padding: 4px; border-radius: 10px; }
     .modal-tab {
-      border: none;
-      background: transparent;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 800;
-      padding: 8px;
-      border-radius: 8px;
-      cursor: pointer;
-      color: var(--text-sub);
+      border: none; background: transparent; font-family: inherit; font-size: 13px;
+      font-weight: 800; padding: 8px; border-radius: 8px; cursor: pointer; color: var(--text-sub);
     }
-    .modal-tab.is-active {
-      background: #ffffff;
-      color: var(--note-blue);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
-    }
-    .modal-field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .modal-field input,
-    .modal-field select {
-      width: 100%;
-    }
+    .modal-tab.is-active { background: #ffffff; color: var(--note-blue); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12); }
+    .modal-field { display: flex; flex-direction: column; gap: 4px; }
+    .modal-field input { width: 100%; }
   </style>
-  <!-- Firebase JS SDK (compat) — 未設定時は自動でlocalStorageのみで動作 -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head>
@@ -1006,10 +836,7 @@
   <!-- ===================== 先生用（入力）画面 ===================== -->
   <section id="screen-teacher">
     <header class="app-header">
-      <div class="app-brand">
-        <span>📘</span>
-        <span>デジタル連絡ノート</span>
-      </div>
+      <div class="app-brand"><span>📘</span><span>デジタル連絡ノート</span></div>
       <nav class="nav-tabs">
         <button id="btn-nav-teacher" type="button" class="btn btn-primary">先生用（入力）</button>
         <button id="btn-nav-student" type="button" class="btn btn-soft">れんらくノート表示</button>
@@ -1019,9 +846,7 @@
 
     <main class="container">
       <div class="status-banner">
-        <div>
-          <strong>毎日の使い方：</strong>日付を選ぶと基本時間割が自動で入ります。左下で「宿題・持ちもの（4行）」、右半分で「連絡事項」を入力します。
-        </div>
+        <div><strong>毎日の使い方：</strong>日付を選ぶと基本時間割が自動で入ります。左下で「宿題・持ちもの（4行）」、右半分で「連絡事項」を入力します。</div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <div id="sync-status-teacher" class="sync-badge-group" aria-label="同期状態">
             <span class="sync-pill is-active" data-sync-mode="local">未設定</span>
@@ -1029,11 +854,10 @@
             <span class="sync-pill" data-sync-mode="online">オンライン同期済</span>
             <span class="sync-pill" data-sync-mode="error">同期エラー</span>
           </div>
-          <span id="save-status" class="badge-ok">自動保存済み</span>
+          <span id="save-status" class="badge-ok">端末に保存済み</span>
         </div>
       </div>
 
-      <!-- 日付・基本操作 -->
       <div class="card">
         <div class="form-row" style="justify-content:space-between;">
           <div class="form-row">
@@ -1048,20 +872,16 @@
         </div>
       </div>
 
-      <!-- 時間割（1〜6校時） -->
       <div class="card">
         <div class="card-title">
           <span>明日の予定（1〜6校時）</span>
           <span class="label-sm">同じ教科が続くときは「〃」も使えます</span>
         </div>
-
         <label class="same-base-box" for="input-same-as-base">
           <input id="input-same-as-base" type="checkbox" />
           <span>基本時間割通り（<span class="circle-mark" style="margin-right:2px; font-size:0.85em; width:1.35em; height:1.35em;">じ</span>どおり）</span>
         </label>
-
         <div class="chip-row" id="teacher-subject-chips"></div>
-
         <div style="overflow-x:auto;">
           <table id="teacher-schedule-table" class="edit-table">
             <thead>
@@ -1076,46 +896,25 @@
         </div>
       </div>
 
-      <!-- 左下（宿題・持ちもの）と右半分（連絡事項） -->
       <div class="grid-2">
         <div class="card">
-          <div class="card-title">
-            <span>左下：宿題・持ちもの（4行）</span>
-          </div>
+          <div class="card-title"><span>左下：宿題・持ちもの（4行）</span></div>
           <div style="display:flex; flex-direction:column; gap:6px;">
             <label class="label-sm">宿題（1つ目に自動で「○し」が付きます）</label>
             <div class="chip-row" id="hw-chips"></div>
             <div style="display:flex; flex-direction:column; gap:6px;">
-              <div class="input-with-red">
-                <input id="input-hw-0" type="text" data-hw-idx="0" placeholder="宿題 1（例：か）" />
-                <label class="red-toggle"><input id="input-hw-red-0" type="checkbox" />赤</label>
-              </div>
-              <div class="input-with-red">
-                <input id="input-hw-1" type="text" data-hw-idx="1" placeholder="宿題 2（例：け）" />
-                <label class="red-toggle"><input id="input-hw-red-1" type="checkbox" />赤</label>
-              </div>
-              <div class="input-with-red">
-                <input id="input-hw-2" type="text" data-hw-idx="2" placeholder="宿題 3（例：音〜）" />
-                <label class="red-toggle"><input id="input-hw-red-2" type="checkbox" />赤</label>
-              </div>
-              <div class="input-with-red">
-                <input id="input-hw-3" type="text" data-hw-idx="3" placeholder="宿題 4" />
-                <label class="red-toggle"><input id="input-hw-red-3" type="checkbox" />赤</label>
-              </div>
+              <div class="input-with-red"><input id="input-hw-0" type="text" placeholder="宿題 1（例：か）" /><label class="red-toggle"><input id="input-hw-red-0" type="checkbox" />赤</label></div>
+              <div class="input-with-red"><input id="input-hw-1" type="text" placeholder="宿題 2（例：け）" /><label class="red-toggle"><input id="input-hw-red-1" type="checkbox" />赤</label></div>
+              <div class="input-with-red"><input id="input-hw-2" type="text" placeholder="宿題 3（例：音〜）" /><label class="red-toggle"><input id="input-hw-red-2" type="checkbox" />赤</label></div>
+              <div class="input-with-red"><input id="input-hw-3" type="text" placeholder="宿題 4" /><label class="red-toggle"><input id="input-hw-red-3" type="checkbox" />赤</label></div>
             </div>
           </div>
           <div style="display:flex; flex-direction:column; gap:6px; margin-top:4px;">
             <label class="label-sm">持ちもの（1つ目に自動で「○も」が付きます／長い場合は文字を自動縮小）</label>
             <div class="chip-row" id="motimono-chips"></div>
             <div style="display:flex; flex-direction:column; gap:6px;">
-              <div class="input-with-red">
-                <input id="input-moti-0" type="text" data-moti-idx="0" placeholder="持ちもの 1（例：絵の具道具）" />
-                <label class="red-toggle"><input id="input-moti-red-0" type="checkbox" />赤</label>
-              </div>
-              <div class="input-with-red">
-                <input id="input-moti-1" type="text" data-moti-idx="1" placeholder="持ちもの 2（例：体操服）" />
-                <label class="red-toggle"><input id="input-moti-red-1" type="checkbox" />赤</label>
-              </div>
+              <div class="input-with-red"><input id="input-moti-0" type="text" placeholder="持ちもの 1（例：絵の具道具）" /><label class="red-toggle"><input id="input-moti-red-0" type="checkbox" />赤</label></div>
+              <div class="input-with-red"><input id="input-moti-1" type="text" placeholder="持ちもの 2（例：体操服）" /><label class="red-toggle"><input id="input-moti-red-1" type="checkbox" />赤</label></div>
             </div>
           </div>
           <div class="label-sm">※「赤」にチェックを入れると赤字で表示されます（一部の文字だけ赤くしたいときは <code>**文字**</code>）。</div>
@@ -1132,7 +931,6 @@
         </div>
       </div>
 
-      <!-- 画面下部のプレビューボタン -->
       <div class="form-row" style="justify-content:center; margin-top:4px;">
         <button id="btn-go-student-bottom" type="button" class="btn btn-primary" style="font-size:16px; padding:12px 28px;">電子黒板で表示（プレビュー） →</button>
       </div>
@@ -1143,7 +941,6 @@
   <section id="screen-student">
     <div id="student-stage">
       <div id="notebook-spread" class="notebook-spread">
-        <!-- 左ページ -->
         <div class="note-left">
           <div class="note-header-left">
             <div class="date-display">
@@ -1163,9 +960,7 @@
           </div>
 
           <div class="note-schedule-wrap">
-            <div class="vertical-label">
-              <span>明</span><span>日</span><span>の</span><span>予</span><span>定</span>
-            </div>
+            <div class="vertical-label"><span>明</span><span>日</span><span>の</span><span>予</span><span>定</span></div>
             <table class="note-table">
               <thead>
                 <tr>
@@ -1181,7 +976,6 @@
           <div id="out-homework-rows" class="note-hw-wrap"></div>
         </div>
 
-        <!-- 右ページ -->
         <div class="note-right">
           <div class="note-header-right">
             <span>連絡事項</span>
@@ -1210,10 +1004,7 @@
   <!-- ===================== 設定画面 ===================== -->
   <section id="screen-settings">
     <header class="app-header">
-      <div class="app-brand">
-        <span>📘</span>
-        <span>デジタル連絡ノート（設定）</span>
-      </div>
+      <div class="app-brand"><span>📘</span><span>デジタル連絡ノート（設定）</span></div>
       <nav class="nav-tabs">
         <button id="btn-set-teacher" type="button" class="btn">先生用（入力）</button>
         <button id="btn-set-student" type="button" class="btn btn-soft">れんらくノート表示</button>
@@ -1222,7 +1013,6 @@
     </header>
 
     <main class="container">
-      <!-- 1. クラウド同期 -->
       <div class="card">
         <div class="card-title">
           <span>1. クラウド同期（Firebase）</span>
@@ -1236,7 +1026,7 @@
         <div class="form-row" style="justify-content:space-between;">
           <div style="font-size:14px; line-height:1.7;">
             <div>現在の学級ID：<strong id="setting-current-class">未設定（この端末のみ）</strong></div>
-            <div>この端末の役割：<strong id="setting-current-mode">先生用（編集）</strong></div>
+            <div>この端末の状態：<strong id="setting-current-mode">先生用（編集）</strong></div>
           </div>
           <div class="form-row">
             <button id="btn-open-class-modal" type="button" class="btn btn-primary">学級を登録・切替</button>
@@ -1253,11 +1043,8 @@
         </div>
       </div>
 
-      <!-- 2. 基本時間割の登録 -->
-      <div class="card" id="settings-base-card">
-        <div class="card-title">
-          <span>2. 基本時間割の登録</span>
-        </div>
+      <div class="card">
+        <div class="card-title"><span>2. 基本時間割の登録</span></div>
         <div id="base-day-tabs" class="day-tabs">
           <button type="button" class="day-tab is-active" data-day="1">月</button>
           <button type="button" class="day-tab" data-day="2">火</button>
@@ -1290,11 +1077,8 @@
         </div>
       </div>
 
-      <!-- 3. データ管理 -->
       <div class="card">
-        <div class="card-title">
-          <span>3. データ管理（バックアップ・初期化）</span>
-        </div>
+        <div class="card-title"><span>3. データ管理（バックアップ・初期化）</span></div>
         <div class="form-row">
           <button id="btn-export-json" type="button" class="btn">JSONを書き出す</button>
           <label class="btn" style="cursor:pointer;">
@@ -1325,16 +1109,8 @@
         <input id="modal-class-id" type="text" placeholder="例：mario-3a" autocomplete="off" />
       </div>
 
-      <div class="modal-field" id="modal-role-wrap">
-        <label class="label-sm" for="modal-role">この端末の使い方</label>
-        <select id="modal-role">
-          <option value="teacher">先生用（入力・編集する）</option>
-          <option value="student">電子黒板用（表示のみ・編集コード不要）</option>
-        </select>
-      </div>
-
       <div class="modal-field" id="modal-code-wrap">
-        <label class="label-sm" for="modal-edit-code">編集用コード（簡易合言葉・4〜8文字推奨）</label>
+        <label class="label-sm" for="modal-edit-code">編集用コード（入力すると編集可能／空欄なら表示のみ）</label>
         <input id="modal-edit-code" type="text" placeholder="例：1234" autocomplete="off" />
       </div>
 
@@ -1356,11 +1132,7 @@
     (function () {
       'use strict';
 
-      /* =====================================================================
-         Firebase 設定（ご自身のFirebaseコンソールで取得した値を貼り付けてください）
-         未設定（YOUR_... のまま）の場合は、自動で localStorage のみで動作します。
-         ===================================================================== */
-      const firebaseConfig = {
+      var firebaseConfig = {
         apiKey: 'AIzaSyCmCnj-5u4w7jFHYLUz_2LX2d-5TBo4a2U',
         authDomain: 'r-note-app.firebaseapp.com',
         projectId: 'r-note-app',
@@ -1369,88 +1141,57 @@
         appId: '1:1043383109313:web:2811a68d0e9c74e29a3640'
       };
 
-      const STORAGE_KEY = 'renraku_note_v5_data';
-      const CLASS_META_KEY = 'renraku_note_class_meta_v1';
-      const PUBLIC_BASE_URL = 'https://xxinhiroshima.github.io/renraku/';
-      const WEEKDAYS_JP = ['日', '月', '火', '水', '木', '金', '土'];
+      var STORAGE_KEY = 'renraku_note_v5_data';
+      var CLASS_META_KEY = 'renraku_note_class_meta_v1';
+      var PUBLIC_BASE_URL = 'https://xxinhiroshima.github.io/renraku/';
+      var WEEKDAYS_JP = ['日', '月', '火', '水', '木', '金', '土'];
 
-      const HW_CHIPS = [
-        '音読',
-        '漢字',
-        '計算',
-        'プリント'
-      ];
+      var HW_CHIPS = ['音読', '漢字', '計算', 'プリント'];
+      var MOTIMONO_CHIPS = ['絵の具道具', '体操服', '習字道具', 'けんばんハーモニカ', '給食着', '三角定規', '分度器', 'コンパス', 'さいほう道具'];
+      var NOTICE_CHIPS = ['[れ] あしたは14時45分下校です。', '[れ] 5時間授業です。', '[れ] 水とうをわすれずに。'];
+      var SUBJECT_CHIPS = ['国語', '書写', '算数', '社会', '理科', '生活', '音楽', '図工', '家庭科', '体育', '道徳', '総合', '外国語', '学活', '図書', '〃'];
 
-      const MOTIMONO_CHIPS = [
-        '絵の具道具',
-        '体操服',
-        '習字道具',
-        'けんばんハーモニカ',
-        '給食着',
-        '三角定規',
-        '分度器',
-        'コンパス',
-        'さいほう道具'
-      ];
-
-      const NOTICE_CHIPS = [
-        '[れ] あしたは14時45分下校です。',
-        '[れ] 5時間授業です。',
-        '[れ] 水とうをわすれずに。'
-      ];
-
-      const SUBJECT_CHIPS = [
-        '国語', '書写', '算数', '社会', '理科', '生活',
-        '音楽', '図工', '家庭科', '体育', '道徳',
-        '総合', '外国語', '学活', '図書', '〃'
-      ];
-
-      const SUBJECT_HIRAGANA_MAP = {
-        '国語': 'こくご',
-        '書写': 'しょしゃ',
-        '算数': 'さんすう',
-        '社会': 'しゃかい',
-        '理科': 'りか',
-        '生活': 'せいかつ',
-        '音楽': 'おんがく',
-        '図工': 'ずこう',
-        '家庭科': 'かていか',
-        '家庭': 'かていか',
-        '体育': 'たいいく',
-        '道徳': 'どうとく',
-        '総合': 'そうごう',
-        '外国語': 'がいこくご',
-        '英語': 'えいご',
-        '学活': 'がっかつ',
-        '図書': 'としょ'
+      var SUBJECT_HIRAGANA_MAP = {
+        '国語': 'こくご', '書写': 'しょしゃ', '算数': 'さんすう', '社会': 'しゃかい',
+        '理科': 'りか', '生活': 'せいかつ', '音楽': 'おんがく', '図工': 'ずこう',
+        '家庭科': 'かていか', '家庭': 'かていか', '体育': 'たいいく', '道徳': 'どうとく',
+        '総合': 'そうごう', '外国語': 'がいこくご', '英語': 'えいご', '学活': 'がっかつ', '図書': 'としょ'
       };
-
-      const WEEKDAYS_HIRAGANA_MAP = {
-        '日': 'にち', '月': 'げつ', '火': 'か', '水': 'すい',
-        '木': 'もく', '金': 'きん', '土': 'ど'
-      };
+      var WEEKDAYS_HIRAGANA_MAP = { '日': 'にち', '月': 'げつ', '火': 'か', '水': 'すい', '木': 'もく', '金': 'きん', '土': 'ど' };
 
       function toHiraganaSubject(subject) {
-        const s = String(subject || '');
+        var s = String(subject || '');
         if (!state.settings.hiraganaMode) return s;
         return SUBJECT_HIRAGANA_MAP[s] || s;
       }
 
-      /* デフォルトデータ */
       function emptyPeriods() {
-        return Array.from({ length: 6 }, () => ({ subject: '', prep: '' }));
+        var arr = [];
+        for (var i = 0; i < 6; i++) arr.push({ subject: '', prep: '' });
+        return arr;
       }
 
       function getTodayISO() {
-        const d = new Date();
-        const y = d.getFullYear();
-        const m = String(d.getMonth() + 1).padStart(2, '0');
-        const day = String(d.getDate()).padStart(2, '0');
-        return `${y}-${m}-${day}`;
+        var d = new Date();
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
       }
 
       function createDefaultState() {
-        const today = getTodayISO();
+        var today = getTodayISO();
+        var entries = {};
+        entries[today] = {
+          sameAsBase: false,
+          periods: [
+            { subject: '英語', prep: '' }, { subject: '算数', prep: '' }, { subject: '総合', prep: '' },
+            { subject: '〃', prep: '' }, { subject: '理科', prep: '' }, { subject: '総合', prep: '' }
+          ],
+          homework: 'か\nけ\n音〜',
+          motimono: '',
+          notice: ''
+        };
         return {
           activeDate: today,
           settings: {
@@ -1458,77 +1199,25 @@
             fontLarge: false,
             hiraganaMode: false,
             baseTimetable: {
-              '1': [
-                { subject: '国語', prep: '' },
-                { subject: '算数', prep: '' },
-                { subject: '社会', prep: '' },
-                { subject: '理科', prep: '' },
-                { subject: '体育', prep: '体操服' },
-                { subject: '', prep: '' }
-              ],
-              '2': [
-                { subject: '算数', prep: '' },
-                { subject: '国語', prep: '' },
-                { subject: '音楽', prep: '' },
-                { subject: '道徳', prep: '' },
-                { subject: '総合', prep: '' },
-                { subject: '', prep: '' }
-              ],
-              '3': [
-                { subject: '英語', prep: '' },
-                { subject: '算数', prep: '' },
-                { subject: '総合', prep: '' },
-                { subject: '〃', prep: '' },
-                { subject: '理科', prep: '' },
-                { subject: '総合', prep: '' }
-              ],
-              '4': [
-                { subject: '国語', prep: '' },
-                { subject: '算数', prep: '' },
-                { subject: '図工', prep: '' },
-                { subject: '〃', prep: '' },
-                { subject: '体育', prep: '体操服' },
-                { subject: '学活', prep: '' }
-              ],
-              '5': [
-                { subject: '国語', prep: '' },
-                { subject: '社会', prep: '' },
-                { subject: '算数', prep: '' },
-                { subject: '理科', prep: '' },
-                { subject: '英語', prep: '' },
-                { subject: '', prep: '' }
-              ]
+              '1': [{ subject: '国語', prep: '' }, { subject: '算数', prep: '' }, { subject: '社会', prep: '' }, { subject: '理科', prep: '' }, { subject: '体育', prep: '体操服' }, { subject: '', prep: '' }],
+              '2': [{ subject: '算数', prep: '' }, { subject: '国語', prep: '' }, { subject: '音楽', prep: '' }, { subject: '道徳', prep: '' }, { subject: '総合', prep: '' }, { subject: '', prep: '' }],
+              '3': [{ subject: '英語', prep: '' }, { subject: '算数', prep: '' }, { subject: '総合', prep: '' }, { subject: '〃', prep: '' }, { subject: '理科', prep: '' }, { subject: '総合', prep: '' }],
+              '4': [{ subject: '国語', prep: '' }, { subject: '算数', prep: '' }, { subject: '図工', prep: '' }, { subject: '〃', prep: '' }, { subject: '体育', prep: '体操服' }, { subject: '学活', prep: '' }],
+              '5': [{ subject: '国語', prep: '' }, { subject: '社会', prep: '' }, { subject: '算数', prep: '' }, { subject: '理科', prep: '' }, { subject: '英語', prep: '' }, { subject: '', prep: '' }]
             }
           },
-          entries: {
-            [today]: {
-              sameAsBase: false,
-              periods: [
-                { subject: '英語', prep: '' },
-                { subject: '算数', prep: '' },
-                { subject: '総合', prep: '' },
-                { subject: '〃', prep: '' },
-                { subject: '理科', prep: '' },
-                { subject: '総合', prep: '' }
-              ],
-              homework: 'か\nけ\n音〜',
-              motimono: '',
-              notice: ''
-            }
-          }
+          entries: entries
         };
       }
 
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          var raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return createDefaultState();
-          const parsed = JSON.parse(raw);
+          var parsed = JSON.parse(raw);
           if (!parsed || typeof parsed !== 'object') return createDefaultState();
           if (!parsed.settings) parsed.settings = createDefaultState().settings;
-          if (!parsed.settings.baseTimetable) {
-            parsed.settings.baseTimetable = createDefaultState().settings.baseTimetable;
-          }
+          if (!parsed.settings.baseTimetable) parsed.settings.baseTimetable = createDefaultState().settings.baseTimetable;
           if (!parsed.entries) parsed.entries = {};
           if (!parsed.activeDate) parsed.activeDate = getTodayISO();
           return parsed;
@@ -1537,43 +1226,40 @@
         }
       }
 
-      let state = loadState();
-      let editingBaseDay = '1';
-      let selectedBasePeriodIdx = 0;
-      let selectedTeacherPeriodIdx = 0;
-      let selectedHwIdx = 0;
-      let selectedMotiIdx = 0;
-      let toastTimer = null;
+      var state = loadState();
+      var editingBaseDay = '1';
+      var selectedBasePeriodIdx = 0;
+      var selectedTeacherPeriodIdx = 0;
+      var selectedHwIdx = 0;
+      var selectedMotiIdx = 0;
+      var toastTimer = null;
 
-      /* Firebase 初期化＆リアルタイム同期状態 */
-      let db = null;
-      let firebaseReady = false;
-      let unsubscribeClassDoc = null;
-      let unsubscribeDayDoc = null;
-      let remoteSyncTimer = null;
-      let isApplyingRemote = false;
-      let hasPendingRemoteSync = false;
+      var db = null;
+      var firebaseReady = false;
+      var unsubscribeClassDoc = null;
+      var unsubscribeDayDoc = null;
+      var remoteSyncTimer = null;
+      var isApplyingRemote = false;
+      var hasPendingRemoteSync = false;
 
       function updateSyncDiag(kind, text) {
-        const el = document.getElementById(kind === 'save' ? 'sync-diag-save' : 'sync-diag-load');
+        var el = document.getElementById(kind === 'save' ? 'sync-diag-save' : 'sync-diag-load');
         if (!el) return;
-        const now = new Date();
-        const t = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
-        el.textContent = `${kind === 'save' ? '保存' : '読込'} [${t}]：${text}`;
+        var now = new Date();
+        var t = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') + ':' + String(now.getSeconds()).padStart(2, '0');
+        el.textContent = (kind === 'save' ? '保存' : '読込') + ' [' + t + ']：' + text;
       }
 
       function isFirebaseConfigured() {
         return Boolean(
-          firebaseConfig &&
-          firebaseConfig.apiKey &&
-          firebaseConfig.projectId &&
-          !String(firebaseConfig.apiKey).startsWith('YOUR_') &&
-          !String(firebaseConfig.projectId).startsWith('YOUR_')
+          firebaseConfig && firebaseConfig.apiKey && firebaseConfig.projectId &&
+          String(firebaseConfig.apiKey).indexOf('YOUR_') !== 0 &&
+          String(firebaseConfig.projectId).indexOf('YOUR_') !== 0
         );
       }
 
       function setSyncStatus(mode, label) {
-        const saveBadge = document.getElementById('save-status');
+        var saveBadge = document.getElementById('save-status');
         if (saveBadge) {
           if (mode === 'syncing') {
             saveBadge.textContent = 'クラウド保存中…';
@@ -1597,12 +1283,12 @@
             saveBadge.style.borderColor = '#cbd5e1';
           }
         }
-        ['sync-status-teacher', 'sync-status-settings'].forEach((id) => {
-          const el = document.getElementById(id);
+        ['sync-status-teacher', 'sync-status-settings'].forEach(function (id) {
+          var el = document.getElementById(id);
           if (!el) return;
-          el.querySelectorAll('.sync-pill').forEach((pill) => {
-            const pMode = pill.getAttribute('data-sync-mode');
-            const isActive = pMode === mode;
+          el.querySelectorAll('.sync-pill').forEach(function (pill) {
+            var pMode = pill.getAttribute('data-sync-mode');
+            var isActive = pMode === mode;
             pill.classList.toggle('is-active', isActive);
             if (isActive && label && pMode === 'error') {
               pill.textContent = label;
@@ -1621,9 +1307,7 @@
         }
         try {
           if (window.firebase && window.firebase.firestore) {
-            if (!window.firebase.apps.length) {
-              window.firebase.initializeApp(firebaseConfig);
-            }
+            if (!window.firebase.apps.length) window.firebase.initializeApp(firebaseConfig);
             db = window.firebase.firestore();
             firebaseReady = true;
             setSyncStatus('syncing', '同期中');
@@ -1634,51 +1318,48 @@
         } catch (err) {
           console.error('Firebase init error:', err);
           firebaseReady = false;
-          setSyncStatus('error', '同期エラー（ローカル動作）');
+          setSyncStatus('error', '同期エラー');
         }
       }
 
-      /* 学級接続情報 */
       function sanitizeClassId(raw) {
         return String(raw || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
       }
 
       function loadClassMeta() {
         try {
-          const raw = localStorage.getItem(CLASS_META_KEY);
+          var raw = localStorage.getItem(CLASS_META_KEY);
           if (!raw) return { classId: '', editCode: '', role: 'teacher' };
-          const p = JSON.parse(raw);
-          return {
-            classId: sanitizeClassId(p.classId || ''),
-            editCode: String(p.editCode || ''),
-            role: p.role === 'student' ? 'student' : 'teacher'
-          };
+          var p = JSON.parse(raw);
+          var cid = sanitizeClassId(p.classId || '');
+          var code = String(p.editCode || '');
+          return { classId: cid, editCode: code, role: (cid && !code) ? 'student' : 'teacher' };
         } catch (e) {
           return { classId: '', editCode: '', role: 'teacher' };
         }
       }
 
-      let classMeta = loadClassMeta();
+      var classMeta = loadClassMeta();
+
+      function isReadOnlyMode() {
+        return Boolean(classMeta.classId) && !classMeta.editCode;
+      }
 
       function saveClassMeta(meta) {
-        classMeta = {
-          classId: sanitizeClassId(meta.classId || ''),
-          editCode: String(meta.editCode || ''),
-          role: meta.role === 'student' ? 'student' : 'teacher'
-        };
+        var cid = sanitizeClassId(meta.classId || '');
+        var code = String(meta.editCode || '');
+        classMeta = { classId: cid, editCode: code, role: (cid && !code) ? 'student' : 'teacher' };
         try {
           localStorage.setItem(CLASS_META_KEY, JSON.stringify(classMeta));
-        } catch (e) {
-          // 無視
-        }
+        } catch (e) {}
         updateClassMetaUI();
       }
 
       function parseUrlParams() {
-        const params = new URLSearchParams(window.location.search);
-        const hashId = sanitizeClassId((window.location.hash || '').replace(/^#/, ''));
-        const qClass = sanitizeClassId(params.get('c') || params.get('class') || '');
-        const qView = params.get('view') || '';
+        var params = new URLSearchParams(window.location.search);
+        var hashId = sanitizeClassId((window.location.hash || '').replace(/^#/, ''));
+        var qClass = sanitizeClassId(params.get('c') || params.get('class') || '');
+        var qView = params.get('view') || '';
         return {
           classId: qClass || hashId || '',
           view: qView === 'student' ? 'student' : (qView === 'teacher' ? 'teacher' : (qView === 'settings' ? 'settings' : ''))
@@ -1686,45 +1367,40 @@
       }
 
       function updateClassMetaUI() {
-        const clsEl = document.getElementById('setting-current-class');
-        const modeEl = document.getElementById('setting-current-mode');
-        const badgeEl = document.getElementById('out-class-badge');
-        const isStudentOnly = classMeta.role === 'student';
+        var clsEl = document.getElementById('setting-current-class');
+        var modeEl = document.getElementById('setting-current-mode');
+        var badgeEl = document.getElementById('out-class-badge');
+        var readOnly = isReadOnlyMode();
         if (clsEl) clsEl.textContent = classMeta.classId || '未設定（この端末のみ）';
-        if (modeEl) modeEl.textContent = isStudentOnly ? '電子黒板用（表示のみ）' : '先生用（編集）';
+        if (modeEl) modeEl.textContent = readOnly ? '表示のみ（電子黒板用）' : '編集可能（先生用）';
         if (badgeEl) badgeEl.textContent = classMeta.classId ? classMeta.classId : '';
 
-        // 電子黒板用端末では「先生用（入力）」ボタンを非表示にする
-        ['bar-back-teacher', 'btn-nav-teacher', 'btn-set-teacher'].forEach((id) => {
-          const el = document.getElementById(id);
-          if (el) el.style.display = isStudentOnly ? 'none' : '';
+        ['bar-back-teacher', 'btn-nav-teacher', 'btn-set-teacher'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.style.display = readOnly ? 'none' : '';
         });
 
-        // 設定画面の編集系操作は電子黒板用端末では無効化（Android 8.0対応のため ?. を使用しない）
-        const baseCard = document.getElementById('settings-base-card');
-        if (baseCard) {
-          baseCard.querySelectorAll('input, button.chip-btn').forEach((el) => {
-            if (el.id === 'setting-hiragana-mode') return;
-            el.disabled = isStudentOnly;
-          });
+        var baseBody = document.getElementById('base-schedule-body');
+        if (baseBody && baseBody.closest) {
+          var baseCard = baseBody.closest('.card');
+          if (baseCard) {
+            baseCard.querySelectorAll('input, button.chip-btn').forEach(function (el) {
+              if (el.id === 'setting-hiragana-mode') return;
+              el.disabled = readOnly;
+            });
+          }
         }
-        const btnImport = document.getElementById('input-import-json');
-        if (btnImport) btnImport.disabled = isStudentOnly;
-        const btnReset = document.getElementById('btn-reset-all');
-        if (btnReset) btnReset.disabled = isStudentOnly;
-        const btnDiagForceSave = document.getElementById('btn-diag-force-save');
-        if (btnDiagForceSave) btnDiagForceSave.disabled = isStudentOnly;
+        var btnImport = document.getElementById('input-import-json');
+        if (btnImport) btnImport.disabled = readOnly;
+        var btnReset = document.getElementById('btn-reset-all');
+        if (btnReset) btnReset.disabled = readOnly;
+        var btnDiagForceSave = document.getElementById('btn-diag-force-save');
+        if (btnDiagForceSave) btnDiagForceSave.disabled = readOnly;
       }
 
       function stopFirestoreListeners() {
-        if (typeof unsubscribeClassDoc === 'function') {
-          unsubscribeClassDoc();
-          unsubscribeClassDoc = null;
-        }
-        if (typeof unsubscribeDayDoc === 'function') {
-          unsubscribeDayDoc();
-          unsubscribeDayDoc = null;
-        }
+        if (typeof unsubscribeClassDoc === 'function') { unsubscribeClassDoc(); unsubscribeClassDoc = null; }
+        if (typeof unsubscribeDayDoc === 'function') { unsubscribeDayDoc(); unsubscribeDayDoc = null; }
       }
 
       function subscribeFirestoreClass() {
@@ -1734,27 +1410,27 @@
           return;
         }
         setSyncStatus('syncing', '同期中');
-        const classRef = db.collection('classes').doc(classMeta.classId);
+        var classRef = db.collection('classes').doc(classMeta.classId);
 
-        unsubscribeClassDoc = classRef.onSnapshot((snap) => {
+        unsubscribeClassDoc = classRef.onSnapshot(function (snap) {
           if (!snap.exists || snap.metadata.hasPendingWrites) return;
-          const remote = snap.data() || {};
+          var remote = snap.data() || {};
           if (remote.settings) {
             isApplyingRemote = true;
             state.settings = Object.assign({}, state.settings, remote.settings);
             saveLocalOnly();
-            const v = document.body.getAttribute('data-view');
+            var v = document.body.getAttribute('data-view');
             if (v === 'student') renderStudentScreen();
             if (v === 'teacher') renderTeacherScreen();
             if (v === 'settings') {
-              const activeEl = document.activeElement;
-              const isTyping = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA');
+              var activeEl = document.activeElement;
+              var isTyping = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA');
               if (!isTyping) renderSettingsScreen();
             }
             isApplyingRemote = false;
           }
           setSyncStatus('online', 'オンライン同期済');
-        }, (err) => {
+        }, function (err) {
           console.error('class onSnapshot error:', err);
           setSyncStatus('error', '同期エラー');
         });
@@ -1763,64 +1439,55 @@
       }
 
       function subscribeFirestoreDay(dateISO) {
-        if (typeof unsubscribeDayDoc === 'function') {
-          unsubscribeDayDoc();
-          unsubscribeDayDoc = null;
-        }
+        if (typeof unsubscribeDayDoc === 'function') { unsubscribeDayDoc(); unsubscribeDayDoc = null; }
         if (!firebaseReady || !db || !classMeta.classId || !dateISO) return;
 
-        const dayRef = db.collection('classes').doc(classMeta.classId).collection('days').doc(dateISO);
-        unsubscribeDayDoc = dayRef.onSnapshot((snap) => {
+        var dayRef = db.collection('classes').doc(classMeta.classId).collection('days').doc(dateISO);
+        unsubscribeDayDoc = dayRef.onSnapshot(function (snap) {
           if (!snap.exists || snap.metadata.hasPendingWrites) return;
           if (hasPendingRemoteSync) return;
-          updateSyncDiag('load', `OK（${classMeta.classId} / ${dateISO}）`);
-          const remote = snap.data() || {};
+          updateSyncDiag('load', 'OK（' + classMeta.classId + ' / ' + dateISO + '）');
+          var remote = snap.data() || {};
           isApplyingRemote = true;
           state.entries[dateISO] = {
             sameAsBase: Boolean(remote.sameAsBase),
-            periods: Array.isArray(remote.periods) && remote.periods.length === 6
-              ? remote.periods
-              : getEntryForDate(dateISO).periods,
+            periods: Array.isArray(remote.periods) && remote.periods.length === 6 ? remote.periods : getEntryForDate(dateISO).periods,
             homework: typeof remote.homework === 'string' ? remote.homework : '',
             motimono: typeof remote.motimono === 'string' ? remote.motimono : '',
             notice: typeof remote.notice === 'string' ? remote.notice : '',
             noticeRed: Boolean(remote.noticeRed)
           };
           saveLocalOnly();
-          const v = document.body.getAttribute('data-view');
+          var v = document.body.getAttribute('data-view');
           if (v === 'student') renderStudentScreen();
           if (v === 'teacher') {
-            const activeEl = document.activeElement;
-            const isTyping = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA');
+            var activeEl = document.activeElement;
+            var isTyping = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA');
             if (!isTyping) renderTeacherScreen();
           }
           isApplyingRemote = false;
           setSyncStatus('online', 'オンライン同期済');
-        }, (err) => {
+        }, function (err) {
           console.error('day onSnapshot error:', err);
-          updateSyncDiag('load', `エラー（${err && err.code ? err.code : 'unknown'}）`);
+          updateSyncDiag('load', 'エラー（' + (err && err.code ? err.code : 'unknown') + '）');
           setSyncStatus('error', '同期エラー');
         });
       }
 
-      async function flushRemoteSync() {
-        if (!firebaseReady || !db || !classMeta.classId || classMeta.role !== 'teacher' || isApplyingRemote) {
-          return;
-        }
+      function flushRemoteSync() {
+        if (!firebaseReady || !db || !classMeta.classId || isReadOnlyMode() || isApplyingRemote) return;
         clearTimeout(remoteSyncTimer);
         remoteSyncTimer = null;
         hasPendingRemoteSync = true;
         setSyncStatus('syncing', '同期中');
-        try {
-          const classRef = db.collection('classes').doc(classMeta.classId);
-          await classRef.set({
-            editCode: classMeta.editCode,
-            settings: state.settings,
-            updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
-          }, { merge: true });
-
-          const entry = getEntryForDate(state.activeDate);
-          await classRef.collection('days').doc(state.activeDate).set({
+        var classRef = db.collection('classes').doc(classMeta.classId);
+        classRef.set({
+          editCode: classMeta.editCode,
+          settings: state.settings,
+          updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true }).then(function () {
+          var entry = getEntryForDate(state.activeDate);
+          return classRef.collection('days').doc(state.activeDate).set({
             editCode: classMeta.editCode,
             sameAsBase: Boolean(entry.sameAsBase),
             periods: entry.periods,
@@ -1830,23 +1497,21 @@
             noticeRed: Boolean(entry.noticeRed),
             updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
           }, { merge: true });
-
+        }).then(function () {
           hasPendingRemoteSync = false;
-          updateSyncDiag('save', `OK（${classMeta.classId} / ${state.activeDate}）`);
+          updateSyncDiag('save', 'OK（' + classMeta.classId + ' / ' + state.activeDate + '）');
           setSyncStatus('online', 'オンライン同期済');
-        } catch (err) {
+        }).catch(function (err) {
           console.error('Firestore save error:', err);
           hasPendingRemoteSync = false;
-          const code = err && err.code ? err.code : 'unknown';
-          updateSyncDiag('save', `失敗（${code}）`);
-          setSyncStatus('error', `保存失敗(${code})`);
-        }
+          var code = err && err.code ? err.code : 'unknown';
+          updateSyncDiag('save', '失敗（' + code + '）');
+          setSyncStatus('error', '保存失敗(' + code + ')');
+        });
       }
 
       function scheduleRemoteSync() {
-        if (!firebaseReady || !db || !classMeta.classId || classMeta.role !== 'teacher' || isApplyingRemote) {
-          return;
-        }
+        if (!firebaseReady || !db || !classMeta.classId || isReadOnlyMode() || isApplyingRemote) return;
         hasPendingRemoteSync = true;
         setSyncStatus('syncing', '同期中');
         clearTimeout(remoteSyncTimer);
@@ -1854,14 +1519,12 @@
       }
 
       function showToast(msg) {
-        const el = document.getElementById('toast');
+        var el = document.getElementById('toast');
         if (!el) return;
         el.textContent = msg;
         el.classList.add('is-show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          el.classList.remove('is-show');
-        }, 2200);
+        toastTimer = setTimeout(function () { el.classList.remove('is-show'); }, 2200);
       }
 
       function saveLocalOnly() {
@@ -1874,51 +1537,41 @@
 
       function saveState() {
         saveLocalOnly();
-        if (classMeta.role !== 'teacher') return;
+        if (isReadOnlyMode()) return;
         scheduleRemoteSync();
       }
 
       function getDateParts(dateISO) {
-        const [y, m, d] = dateISO.split('-').map(Number);
-        const dt = new Date(y, m - 1, d);
-        return {
-          year: y,
-          month: m,
-          day: d,
-          weekdayIndex: dt.getDay(),
-          weekdayJP: WEEKDAYS_JP[dt.getDay()]
-        };
+        var arr = dateISO.split('-').map(Number);
+        var dt = new Date(arr[0], arr[1] - 1, arr[2]);
+        return { year: arr[0], month: arr[1], day: arr[2], weekdayIndex: dt.getDay(), weekdayJP: WEEKDAYS_JP[dt.getDay()] };
       }
 
       function getBasePeriodsForWeekday(wIndex) {
-        const key = String(wIndex);
-        const list = state.settings.baseTimetable && state.settings.baseTimetable[key];
+        var list = state.settings.baseTimetable && state.settings.baseTimetable[String(wIndex)];
         if (!Array.isArray(list) || list.length !== 6) return emptyPeriods();
-        return list.map((p) => ({ subject: p.subject || '', prep: p.prep || '' }));
+        return list.map(function (p) { return { subject: p.subject || '', prep: p.prep || '' }; });
       }
 
       function getEntryForDate(dateISO) {
         if (!state.entries[dateISO]) {
-          const parts = getDateParts(dateISO);
+          var parts = getDateParts(dateISO);
           state.entries[dateISO] = {
             sameAsBase: Boolean(state.settings.defaultSameAsBase),
             periods: getBasePeriodsForWeekday(parts.weekdayIndex),
-            homework: '',
-            motimono: '',
-            notice: '',
-            noticeRed: false
+            homework: '', motimono: '', notice: '', noticeRed: false
           };
         }
         return state.entries[dateISO];
       }
 
       function splitLegacyHomeworkAndMotimono(entry) {
-        const hwRaw = String(entry.homework || '');
-        const motiRaw = String(entry.motimono || '');
-        const hwLines = [];
-        const motiLines = [];
-        hwRaw.split('\n').forEach((raw) => {
-          const line = raw.trim();
+        var hwRaw = String(entry.homework || '');
+        var motiRaw = String(entry.motimono || '');
+        var hwLines = [];
+        var motiLines = [];
+        hwRaw.split('\n').forEach(function (raw) {
+          var line = raw.trim();
           if (!line) return;
           if (/^(?:\[(?:赤|あか)\]\s*)?(?:\[も\]|も[\s　]+)/.test(line)) {
             motiLines.push(line.replace(/^(\[(?:赤|あか)\]\s*)?(?:\[も\]|も[\s　]+)\s*/, '$1'));
@@ -1926,19 +1579,19 @@
             hwLines.push(line.replace(/^(\[(?:赤|あか)\]\s*)?(?:\[し\]|し[\s　]+)\s*/, '$1'));
           }
         });
-        motiRaw.split('\n').forEach((raw) => {
-          const line = raw.trim();
+        motiRaw.split('\n').forEach(function (raw) {
+          var line = raw.trim();
           if (!line) return;
           motiLines.push(line.replace(/^(\[(?:赤|あか)\]\s*)?(?:\[も\]|も[\s　]+)\s*/, '$1'));
         });
-        return { hwLines, motiLines };
+        return { hwLines: hwLines, motiLines: motiLines };
       }
 
       function autoFitRowText(rowEl, minSize) {
         if (!rowEl || !rowEl.textContent.trim()) return;
-        const baseSize = parseFloat(window.getComputedStyle(rowEl).fontSize) || 25;
-        let size = baseSize;
-        const limit = minSize || 13;
+        var baseSize = parseFloat(window.getComputedStyle(rowEl).fontSize) || 25;
+        var size = baseSize;
+        var limit = minSize || 13;
         while (rowEl.scrollWidth > rowEl.clientWidth && size > limit) {
           size -= 1;
           rowEl.style.fontSize = size + 'px';
@@ -1946,21 +1599,13 @@
       }
 
       function shiftDate(dateISO, deltaDays) {
-        const [y, m, d] = dateISO.split('-').map(Number);
-        const dt = new Date(y, m - 1, d + deltaDays);
-        const ny = dt.getFullYear();
-        const nm = String(dt.getMonth() + 1).padStart(2, '0');
-        const nd = String(dt.getDate()).padStart(2, '0');
-        return `${ny}-${nm}-${nd}`;
+        var arr = dateISO.split('-').map(Number);
+        var dt = new Date(arr[0], arr[1] - 1, arr[2] + deltaDays);
+        return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
       }
 
       function escapeHtml(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       }
 
       function formatInlineRed(escapedStr) {
@@ -1968,107 +1613,74 @@
       }
 
       function formatCircledLine(rawLine) {
-        let line = String(rawLine || '').trim();
+        var line = String(rawLine || '').trim();
         if (!line) return '';
-
-        let isRed = false;
-        const redMatch = line.match(/^\[(赤|あか)\]\s*(.*)$/);
-        if (redMatch) {
-          isRed = true;
-          line = redMatch[2].trim();
-        }
-
-        const wrapRed = (html) => (isRed ? `<span class="text-red" style="display:inline-flex; align-items:center;">${html}</span>` : html);
-
-        const bracketMatch = line.match(/^\[([しもれじ])\]\s*(.*)$/);
-        if (bracketMatch) {
-          return wrapRed(`<span class="circle-mark">${escapeHtml(bracketMatch[1])}</span><span>${formatInlineRed(escapeHtml(bracketMatch[2]))}</span>`);
-        }
-
-        const spaceMatch = line.match(/^([しもれじ])[\s　]+(.*)$/);
-        if (spaceMatch) {
-          return wrapRed(`<span class="circle-mark">${escapeHtml(spaceMatch[1])}</span><span>${formatInlineRed(escapeHtml(spaceMatch[2]))}</span>`);
-        }
-
-        return wrapRed(`<span>${formatInlineRed(escapeHtml(line))}</span>`);
+        var isRed = false;
+        var redMatch = line.match(/^\[(赤|あか)\]\s*(.*)$/);
+        if (redMatch) { isRed = true; line = redMatch[2].trim(); }
+        var wrapRed = function (html) { return isRed ? '<span class="text-red" style="display:inline-flex; align-items:center;">' + html + '</span>' : html; };
+        var bracketMatch = line.match(/^\[([しもれじ])\]\s*(.*)$/);
+        if (bracketMatch) return wrapRed('<span class="circle-mark">' + escapeHtml(bracketMatch[1]) + '</span><span>' + formatInlineRed(escapeHtml(bracketMatch[2])) + '</span>');
+        var spaceMatch = line.match(/^([しもれじ])[\s　]+(.*)$/);
+        if (spaceMatch) return wrapRed('<span class="circle-mark">' + escapeHtml(spaceMatch[1]) + '</span><span>' + formatInlineRed(escapeHtml(spaceMatch[2])) + '</span>');
+        return wrapRed('<span>' + formatInlineRed(escapeHtml(line)) + '</span>');
       }
 
-      /* 画面切替 */
       function switchView(view) {
-        if (view === 'teacher' && classMeta.role === 'student') {
-          showToast('電子黒板用端末では入力画面を開けません（設定から役割を変更してください）');
+        if (view === 'teacher' && isReadOnlyMode()) {
+          showToast('表示専用です（編集するには設定から編集用コードを入力してください）');
           view = 'student';
         }
         document.body.setAttribute('data-view', view);
-        if (view === 'teacher') {
-          renderTeacherScreen();
-        } else if (view === 'student') {
-          renderStudentScreen();
-          fitStudentStage();
-        } else if (view === 'settings') {
-          renderSettingsScreen();
-        }
+        if (view === 'teacher') renderTeacherScreen();
+        else if (view === 'student') { renderStudentScreen(); fitStudentStage(); }
+        else if (view === 'settings') renderSettingsScreen();
       }
 
-      /* 先生用画面の描画 */
       function renderTeacherScreen() {
-        const inputDate = document.getElementById('input-date');
-        const weekdayEl = document.getElementById('display-weekday');
-        const sameCheck = document.getElementById('input-same-as-base');
-        const scheduleTable = document.getElementById('teacher-schedule-table');
-        const tbody = document.getElementById('teacher-schedule-body');
-        const noticeEl = document.getElementById('input-notice');
-
-        const parts = getDateParts(state.activeDate);
-        const entry = getEntryForDate(state.activeDate);
+        var inputDate = document.getElementById('input-date');
+        var weekdayEl = document.getElementById('display-weekday');
+        var sameCheck = document.getElementById('input-same-as-base');
+        var scheduleTable = document.getElementById('teacher-schedule-table');
+        var tbody = document.getElementById('teacher-schedule-body');
+        var noticeEl = document.getElementById('input-notice');
+        var parts = getDateParts(state.activeDate);
+        var entry = getEntryForDate(state.activeDate);
 
         if (inputDate) inputDate.value = state.activeDate;
-        if (weekdayEl) weekdayEl.textContent = `（${parts.weekdayJP}曜日）`;
+        if (weekdayEl) weekdayEl.textContent = '（' + parts.weekdayJP + '曜日）';
         if (sameCheck) sameCheck.checked = Boolean(entry.sameAsBase);
         if (scheduleTable) scheduleTable.classList.toggle('is-disabled', Boolean(entry.sameAsBase));
 
         if (tbody) {
           tbody.innerHTML = '';
-          for (let i = 0; i < 6; i++) {
-            const p = entry.periods[i] || { subject: '', prep: '', subjectRed: false, prepRed: false };
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
-              <td style="text-align:center; font-weight:800; color:var(--note-blue);">${i + 1}</td>
-              <td>
-                <div class="input-with-red">
-                  <input type="text" data-p-idx="${i}" data-p-field="subject" value="${escapeHtml(p.subject)}" placeholder="例：算数" />
-                  <label class="red-toggle"><input type="checkbox" data-p-idx="${i}" data-p-red="subjectRed" ${p.subjectRed ? 'checked' : ''} />赤</label>
-                </div>
-              </td>
-              <td>
-                <div class="input-with-red">
-                  <input type="text" data-p-idx="${i}" data-p-field="prep" value="${escapeHtml(p.prep)}" placeholder="例：コンパス" />
-                  <label class="red-toggle"><input type="checkbox" data-p-idx="${i}" data-p-red="prepRed" ${p.prepRed ? 'checked' : ''} />赤</label>
-                </div>
-              </td>
-            `;
+          for (var i = 0; i < 6; i++) {
+            var p = entry.periods[i] || { subject: '', prep: '', subjectRed: false, prepRed: false };
+            var tr = document.createElement('tr');
+            tr.innerHTML =
+              '<td style="text-align:center; font-weight:800; color:var(--note-blue);">' + (i + 1) + '</td>' +
+              '<td><div class="input-with-red"><input type="text" data-p-idx="' + i + '" data-p-field="subject" value="' + escapeHtml(p.subject) + '" placeholder="例：算数" />' +
+              '<label class="red-toggle"><input type="checkbox" data-p-idx="' + i + '" data-p-red="subjectRed"' + (p.subjectRed ? ' checked' : '') + ' />赤</label></div></td>' +
+              '<td><div class="input-with-red"><input type="text" data-p-idx="' + i + '" data-p-field="prep" value="' + escapeHtml(p.prep) + '" placeholder="例：コンパス" />' +
+              '<label class="red-toggle"><input type="checkbox" data-p-idx="' + i + '" data-p-red="prepRed"' + (p.prepRed ? ' checked' : '') + ' />赤</label></div></td>';
             tbody.appendChild(tr);
           }
-
-          tbody.querySelectorAll('input[type="text"]').forEach((inp) => {
-            inp.addEventListener('focus', (e) => {
-              selectedTeacherPeriodIdx = Number(e.target.getAttribute('data-p-idx'));
-            });
-            inp.addEventListener('input', (e) => {
-              const idx = Number(e.target.getAttribute('data-p-idx'));
-              const field = e.target.getAttribute('data-p-field');
-              const cur = getEntryForDate(state.activeDate);
+          tbody.querySelectorAll('input[type="text"]').forEach(function (inp) {
+            inp.addEventListener('focus', function (e) { selectedTeacherPeriodIdx = Number(e.target.getAttribute('data-p-idx')); });
+            inp.addEventListener('input', function (e) {
+              var idx = Number(e.target.getAttribute('data-p-idx'));
+              var field = e.target.getAttribute('data-p-field');
+              var cur = getEntryForDate(state.activeDate);
               if (!cur.periods[idx]) cur.periods[idx] = { subject: '', prep: '' };
               cur.periods[idx][field] = e.target.value;
               saveState();
             });
           });
-
-          tbody.querySelectorAll('input[type="checkbox"][data-p-red]').forEach((chk) => {
-            chk.addEventListener('change', (e) => {
-              const idx = Number(e.target.getAttribute('data-p-idx'));
-              const field = e.target.getAttribute('data-p-red');
-              const cur = getEntryForDate(state.activeDate);
+          tbody.querySelectorAll('input[type="checkbox"][data-p-red]').forEach(function (chk) {
+            chk.addEventListener('change', function (e) {
+              var idx = Number(e.target.getAttribute('data-p-idx'));
+              var field = e.target.getAttribute('data-p-red');
+              var cur = getEntryForDate(state.activeDate);
               if (!cur.periods[idx]) cur.periods[idx] = { subject: '', prep: '' };
               cur.periods[idx][field] = Boolean(e.target.checked);
               saveState();
@@ -2076,337 +1688,262 @@
           });
         }
 
-        const hwLines = String(entry.homework || '').split('\n');
-        for (let i = 0; i < 4; i++) {
-          const el = document.getElementById(`input-hw-${i}`);
-          const redEl = document.getElementById(`input-hw-red-${i}`);
-          const raw = hwLines[i] || '';
-          const m = raw.match(/^\[(赤|あか)\]\s*(.*)$/);
-          if (el) el.value = m ? m[2] : raw;
-          if (redEl) redEl.checked = Boolean(m);
+        var hwLines = String(entry.homework || '').split('\n');
+        for (var h = 0; h < 4; h++) {
+          var hwEl = document.getElementById('input-hw-' + h);
+          var hwRedEl = document.getElementById('input-hw-red-' + h);
+          var hwRaw = hwLines[h] || '';
+          var hwM = hwRaw.match(/^\[(赤|あか)\]\s*(.*)$/);
+          if (hwEl) hwEl.value = hwM ? hwM[2] : hwRaw;
+          if (hwRedEl) hwRedEl.checked = Boolean(hwM);
         }
-        const motiLines = String(entry.motimono || '').split('\n');
-        for (let i = 0; i < 2; i++) {
-          const el = document.getElementById(`input-moti-${i}`);
-          const redEl = document.getElementById(`input-moti-red-${i}`);
-          const raw = motiLines[i] || '';
-          const m = raw.match(/^\[(赤|あか)\]\s*(.*)$/);
-          if (el) el.value = m ? m[2] : raw;
-          if (redEl) redEl.checked = Boolean(m);
+        var motiLines = String(entry.motimono || '').split('\n');
+        for (var m = 0; m < 2; m++) {
+          var moEl = document.getElementById('input-moti-' + m);
+          var moRedEl = document.getElementById('input-moti-red-' + m);
+          var moRaw = motiLines[m] || '';
+          var moM = moRaw.match(/^\[(赤|あか)\]\s*(.*)$/);
+          if (moEl) moEl.value = moM ? moM[2] : moRaw;
+          if (moRedEl) moRedEl.checked = Boolean(moM);
         }
         if (noticeEl) noticeEl.value = entry.notice || '';
-        const noticeRedEl = document.getElementById('input-notice-red');
+        var noticeRedEl = document.getElementById('input-notice-red');
         if (noticeRedEl) noticeRedEl.checked = Boolean(entry.noticeRed);
       }
 
-      /* 児童・電子黒板用画面の描画 */
       function renderStudentScreen() {
-        const parts = getDateParts(state.activeDate);
-        const entry = getEntryForDate(state.activeDate);
-        const isHira = Boolean(state.settings.hiraganaMode);
+        var parts = getDateParts(state.activeDate);
+        var entry = getEntryForDate(state.activeDate);
+        var isHira = Boolean(state.settings.hiraganaMode);
 
         document.getElementById('out-month').textContent = parts.month;
         document.getElementById('out-day').textContent = parts.day;
-        document.getElementById('out-weekday').textContent = isHira
-          ? (WEEKDAYS_HIRAGANA_MAP[parts.weekdayJP] || parts.weekdayJP)
-          : parts.weekdayJP;
+        document.getElementById('out-weekday').textContent = isHira ? (WEEKDAYS_HIRAGANA_MAP[parts.weekdayJP] || parts.weekdayJP) : parts.weekdayJP;
 
-        // 見出しのひらがな切替
-        const unitEls = document.querySelectorAll('.note-header-left .date-unit');
+        var unitEls = document.querySelectorAll('.note-header-left .date-unit');
         if (unitEls.length >= 3) {
           unitEls[0].textContent = isHira ? 'がつ' : '月';
           unitEls[1].textContent = isHira ? 'にち' : '日';
           unitEls[2].textContent = isHira ? 'ようび' : '曜日';
         }
-        const weatherSpan = document.querySelector('.weather-box > span');
+        var weatherSpan = document.querySelector('.weather-box > span');
         if (weatherSpan) weatherSpan.textContent = isHira ? 'てんき' : '天気';
 
-        const vertLabel = document.querySelector('.vertical-label');
+        var vertLabel = document.querySelector('.vertical-label');
         if (vertLabel) {
-          const chars = isHira ? ['あ', 'し', 'た', 'の', 'よ', 'て', 'い'] : ['明', '日', 'の', '予', '定'];
+          var chars = isHira ? ['あ', 'し', 'た', 'の', 'よ', 'て', 'い'] : ['明', '日', 'の', '予', '定'];
           vertLabel.style.fontSize = isHira ? '16px' : '20px';
-          vertLabel.innerHTML = chars.map((c) => `<span>${c}</span>`).join('');
+          vertLabel.innerHTML = chars.map(function (c) { return '<span>' + c + '</span>'; }).join('');
         }
 
-        const thEls = document.querySelectorAll('.note-table thead th');
+        var thEls = document.querySelectorAll('.note-table thead th');
         if (thEls.length >= 3) {
           thEls[0].textContent = isHira ? 'じかん' : '時間';
           thEls[1].textContent = isHira ? 'きょうか' : '教科';
           thEls[2].textContent = isHira ? 'がくしゅう・じゅんび' : '学習・準備';
         }
 
-        const rightHeaderSpan = document.querySelector('.note-header-right > span:first-child');
+        var rightHeaderSpan = document.querySelector('.note-header-right > span:first-child');
         if (rightHeaderSpan) rightHeaderSpan.textContent = isHira ? 'れんらくじこう' : '連絡事項';
 
-        const hiraBtn = document.getElementById('bar-hiragana-toggle');
-        if (hiraBtn) {
-          hiraBtn.textContent = isHira ? '表示：ひらがな' : '表示：漢字';
-        }
+        var hiraBtn = document.getElementById('bar-hiragana-toggle');
+        if (hiraBtn) hiraBtn.textContent = isHira ? '表示：ひらがな' : '表示：漢字';
 
-        const spread = document.getElementById('notebook-spread');
-        if (spread) {
-          spread.classList.toggle('font-lg', Boolean(state.settings.fontLarge));
-        }
+        var spread = document.getElementById('notebook-spread');
+        if (spread) spread.classList.toggle('font-lg', Boolean(state.settings.fontLarge));
 
-        const fontBtn = document.getElementById('bar-font-toggle');
-        if (fontBtn) {
-          fontBtn.textContent = state.settings.fontLarge ? '文字：大きめ' : '文字：標準';
-        }
+        var fontBtn = document.getElementById('bar-font-toggle');
+        if (fontBtn) fontBtn.textContent = state.settings.fontLarge ? '文字：大きめ' : '文字：標準';
 
-        const tbody = document.getElementById('out-schedule-body');
+        var tbody = document.getElementById('out-schedule-body');
         if (tbody) {
           tbody.innerHTML = '';
-          for (let i = 0; i < 6; i++) {
-            const tr = document.createElement('tr');
+          for (var i = 0; i < 6; i++) {
+            var tr = document.createElement('tr');
             if (entry.sameAsBase) {
-              if (i === 0) {
-                tr.innerHTML = `
-                  <td class="cell-period">1</td>
-                  <td class="cell-jidori" colspan="2">
-                    <span class="circle-mark" style="margin-right:6px;">じ</span>どおり
-                  </td>
-                `;
-              } else {
-                tr.innerHTML = `
-                  <td class="cell-period">${i + 1}</td>
-                  <td class="cell-subject"></td>
-                  <td class="cell-prep"></td>
-                `;
-              }
+              tr.innerHTML = i === 0
+                ? '<td class="cell-period">1</td><td class="cell-jidori" colspan="2"><span class="circle-mark" style="margin-right:6px;">じ</span>どおり</td>'
+                : '<td class="cell-period">' + (i + 1) + '</td><td class="cell-subject"></td><td class="cell-prep"></td>';
             } else {
-              const p = entry.periods[i] || { subject: '', prep: '' };
-              tr.innerHTML = `
-                <td class="cell-period">${i + 1}</td>
-                <td class="cell-subject${p.subjectRed ? ' text-red' : ''}">${escapeHtml(toHiraganaSubject(p.subject))}</td>
-                <td class="cell-prep${p.prepRed ? ' text-red' : ''}">${escapeHtml(p.prep)}</td>
-              `;
+              var p = entry.periods[i] || { subject: '', prep: '' };
+              tr.innerHTML =
+                '<td class="cell-period">' + (i + 1) + '</td>' +
+                '<td class="cell-subject' + (p.subjectRed ? ' text-red' : '') + '">' + escapeHtml(toHiraganaSubject(p.subject)) + '</td>' +
+                '<td class="cell-prep' + (p.prepRed ? ' text-red' : '') + '">' + escapeHtml(p.prep) + '</td>';
             }
             tbody.appendChild(tr);
           }
         }
 
-        // 左下：宿題・持ちもの（ちょうど4行）
-        const hwWrap = document.getElementById('out-homework-rows');
-        let overflowMotiLines = [];
+        var hwWrap = document.getElementById('out-homework-rows');
+        var overflowMotiLines = [];
         if (hwWrap) {
-          const { hwLines, motiLines } = splitLegacyHomeworkAndMotimono(entry);
-          const isHwFull = hwLines.length >= 4;
-          const combined = [];
-          hwLines.forEach((line, idx) => {
-            combined.push({ kind: 'hw', line, showMark: idx === 0 });
-          });
-          if (motiLines.length > 0) {
-            if (isHwFull) {
-              overflowMotiLines = motiLines.slice(0, 2);
-            } else {
-              combined.push({
-                kind: 'moti',
-                items: motiLines,
-                showMark: true
-              });
-            }
+          var split = splitLegacyHomeworkAndMotimono(entry);
+          var isHwFull = split.hwLines.length >= 4;
+          var combined = [];
+          split.hwLines.forEach(function (line, idx) { combined.push({ kind: 'hw', line: line, showMark: idx === 0 }); });
+          if (split.motiLines.length > 0) {
+            if (isHwFull) overflowMotiLines = split.motiLines.slice(0, 2);
+            else combined.push({ kind: 'moti', items: split.motiLines, showMark: true });
           }
 
           hwWrap.innerHTML = '';
-          const fitRows = [];
-          for (let i = 0; i < 4; i++) {
-            const div = document.createElement('div');
-            const item = combined[i];
-            div.className = item && item.kind === 'moti' ? 'note-hw-row is-motimono' : 'note-hw-row';
+          var fitRows = [];
+          for (var r = 0; r < 4; r++) {
+            var div = document.createElement('div');
+            var item = combined[r];
+            div.className = (item && item.kind === 'moti') ? 'note-hw-row is-motimono' : 'note-hw-row';
             if (item) {
-              const mark = item.kind === 'hw' ? 'し' : 'も';
-              const badgeHtml = item.showMark
-                ? `<span class="circle-mark">${mark}</span>`
-                : `<span class="circle-mark-spacer"></span>`;
+              var mark = item.kind === 'hw' ? 'し' : 'も';
+              var badgeHtml = item.showMark ? '<span class="circle-mark">' + mark + '</span>' : '<span class="circle-mark-spacer"></span>';
               if (item.kind === 'moti') {
-                const partsHtml = item.items.map((raw) => {
-                  const m = raw.match(/^\[(赤|あか)\]\s*(.*)$/);
-                  const isRed = Boolean(m);
-                  const txt = formatInlineRed(escapeHtml((m ? m[2] : raw).trim()));
-                  return isRed ? `<span class="text-red">${txt}</span>` : `<span>${txt}</span>`;
+                var partsHtml = item.items.map(function (raw) {
+                  var rm = raw.match(/^\[(赤|あか)\]\s*(.*)$/);
+                  var txt = formatInlineRed(escapeHtml((rm ? rm[2] : raw).trim()));
+                  return rm ? '<span class="text-red">' + txt + '</span>' : '<span>' + txt + '</span>';
                 }).join('・');
-                div.innerHTML = `${badgeHtml}<span>${partsHtml}</span>`;
+                div.innerHTML = badgeHtml + '<span>' + partsHtml + '</span>';
                 fitRows.push(div);
               } else {
-                let lineText = item.line;
-                let isRed = false;
-                const redMatch = lineText.match(/^\[(赤|あか)\]\s*(.*)$/);
-                if (redMatch) {
-                  isRed = true;
-                  lineText = redMatch[2].trim();
-                }
-                const innerHtml = `${badgeHtml}<span>${formatInlineRed(escapeHtml(lineText))}</span>`;
-                div.innerHTML = isRed
-                  ? `<span class="text-red" style="display:inline-flex; align-items:center;">${innerHtml}</span>`
-                  : innerHtml;
+                var lineText = item.line;
+                var redM = lineText.match(/^\[(赤|あか)\]\s*(.*)$/);
+                if (redM) lineText = redM[2].trim();
+                var innerHtml = badgeHtml + '<span>' + formatInlineRed(escapeHtml(lineText)) + '</span>';
+                div.innerHTML = redM ? '<span class="text-red" style="display:inline-flex; align-items:center;">' + innerHtml + '</span>' : innerHtml;
                 fitRows.push(div);
               }
             }
             hwWrap.appendChild(div);
           }
-          fitRows.forEach((rowEl) => autoFitRowText(rowEl, 13));
+          fitRows.forEach(function (rowEl) { autoFitRowText(rowEl, 13); });
         }
 
-        // 右半分：連絡事項（11行の点線・長い文は自動で次の行へ折り返し）
-        const noticeWrap = document.getElementById('out-notice-rows');
+        var noticeWrap = document.getElementById('out-notice-rows');
         if (noticeWrap) {
-          const noticeLines = String(entry.notice || '')
-            .split('\n')
-            .map((s) => s.trim())
-            .filter(Boolean);
-          const content = document.createElement('div');
+          var noticeLines = String(entry.notice || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+          var content = document.createElement('div');
           content.className = 'note-notice-content' + (entry.noticeRed ? ' text-red' : '');
-          content.innerHTML = noticeLines
-            .map((line) => `<div class="note-notice-line">${formatCircledLine(line)}</div>`)
-            .join('');
+          content.innerHTML = noticeLines.map(function (line) { return '<div class="note-notice-line">' + formatCircledLine(line) + '</div>'; }).join('');
           noticeWrap.innerHTML = '';
           noticeWrap.appendChild(content);
 
-          // 宿題が4つ埋まっている場合は、持ちものを右ページの下から4行目・3行目に表示
           if (overflowMotiLines.length > 0) {
-            const overflowBox = document.createElement('div');
+            var overflowBox = document.createElement('div');
             overflowBox.className = 'note-notice-moti-overflow';
-            const motiFitRows = [];
-            overflowMotiLines.forEach((raw, idx) => {
-              const m = raw.match(/^\[(赤|あか)\]\s*(.*)$/);
-              const isRed = Boolean(m);
-              const txt = formatInlineRed(escapeHtml((m ? m[2] : raw).trim()));
-              const badgeHtml = idx === 0
-                ? `<span class="circle-mark">も</span>`
-                : `<span class="circle-mark-spacer"></span>`;
-              const row = document.createElement('div');
+            var motiFitRows = [];
+            overflowMotiLines.forEach(function (raw, idx) {
+              var rm = raw.match(/^\[(赤|あか)\]\s*(.*)$/);
+              var txt = formatInlineRed(escapeHtml((rm ? rm[2] : raw).trim()));
+              var badgeHtml = idx === 0 ? '<span class="circle-mark">も</span>' : '<span class="circle-mark-spacer"></span>';
+              var row = document.createElement('div');
               row.className = 'note-notice-moti-row';
-              row.innerHTML = isRed
-                ? `<span class="text-red" style="display:inline-flex; align-items:center;">${badgeHtml}<span>${txt}</span></span>`
-                : `${badgeHtml}<span>${txt}</span>`;
+              row.innerHTML = rm ? '<span class="text-red" style="display:inline-flex; align-items:center;">' + badgeHtml + '<span>' + txt + '</span></span>' : badgeHtml + '<span>' + txt + '</span>';
               overflowBox.appendChild(row);
               motiFitRows.push(row);
             });
             noticeWrap.appendChild(overflowBox);
-            motiFitRows.forEach((rowEl) => autoFitRowText(rowEl, 13));
+            motiFitRows.forEach(function (rowEl) { autoFitRowText(rowEl, 13); });
           }
         }
-
         updateClassMetaUI();
       }
 
-      /* 設定画面の描画 */
       function renderSettingsScreen() {
-        document.querySelectorAll('#base-day-tabs .day-tab').forEach((btn) => {
+        document.querySelectorAll('#base-day-tabs .day-tab').forEach(function (btn) {
           btn.classList.toggle('is-active', btn.getAttribute('data-day') === editingBaseDay);
         });
-
-        const tbody = document.getElementById('base-schedule-body');
-        const list = state.settings.baseTimetable[editingBaseDay] || emptyPeriods();
+        var tbody = document.getElementById('base-schedule-body');
+        var list = state.settings.baseTimetable[editingBaseDay] || emptyPeriods();
         if (tbody) {
           tbody.innerHTML = '';
-          for (let i = 0; i < 6; i++) {
-            const p = list[i] || { subject: '', prep: '' };
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
-              <td style="text-align:center; font-weight:800; color:var(--note-blue);">${i + 1}</td>
-              <td><input type="text" data-b-idx="${i}" data-b-field="subject" value="${escapeHtml(p.subject)}" placeholder="例：国語" /></td>
-              <td><input type="text" data-b-idx="${i}" data-b-field="prep" value="${escapeHtml(p.prep)}" placeholder="例：教科書・ノート" /></td>
-            `;
+          for (var i = 0; i < 6; i++) {
+            var p = list[i] || { subject: '', prep: '' };
+            var tr = document.createElement('tr');
+            tr.innerHTML =
+              '<td style="text-align:center; font-weight:800; color:var(--note-blue);">' + (i + 1) + '</td>' +
+              '<td><input type="text" data-b-idx="' + i + '" data-b-field="subject" value="' + escapeHtml(p.subject) + '" placeholder="例：国語" /></td>' +
+              '<td><input type="text" data-b-idx="' + i + '" data-b-field="prep" value="' + escapeHtml(p.prep) + '" placeholder="例：教科書・ノート" /></td>';
             tbody.appendChild(tr);
           }
-
-          tbody.querySelectorAll('input').forEach((inp) => {
-            inp.addEventListener('focus', (e) => {
-              selectedBasePeriodIdx = Number(e.target.getAttribute('data-b-idx'));
-            });
-            inp.addEventListener('input', (e) => {
-              if (classMeta.role === 'student') return;
-              const idx = Number(e.target.getAttribute('data-b-idx'));
-              const field = e.target.getAttribute('data-b-field');
-              if (!Array.isArray(state.settings.baseTimetable[editingBaseDay])) {
-                state.settings.baseTimetable[editingBaseDay] = emptyPeriods();
-              }
+          tbody.querySelectorAll('input').forEach(function (inp) {
+            inp.addEventListener('focus', function (e) { selectedBasePeriodIdx = Number(e.target.getAttribute('data-b-idx')); });
+            inp.addEventListener('input', function (e) {
+              var idx = Number(e.target.getAttribute('data-b-idx'));
+              var field = e.target.getAttribute('data-b-field');
+              if (!Array.isArray(state.settings.baseTimetable[editingBaseDay])) state.settings.baseTimetable[editingBaseDay] = emptyPeriods();
               state.settings.baseTimetable[editingBaseDay][idx][field] = e.target.value;
               saveState();
             });
           });
         }
-
-        const defaultSame = document.getElementById('setting-default-same-as-base');
+        var defaultSame = document.getElementById('setting-default-same-as-base');
         if (defaultSame) defaultSame.checked = Boolean(state.settings.defaultSameAsBase);
-        const hiraCheck = document.getElementById('setting-hiragana-mode');
+        var hiraCheck = document.getElementById('setting-hiragana-mode');
         if (hiraCheck) hiraCheck.checked = Boolean(state.settings.hiraganaMode);
         updateClassMetaUI();
       }
 
-      /* 電子黒板 100vh 自動フィット */
       function fitStudentStage() {
-        const stage = document.getElementById('student-stage');
+        var stage = document.getElementById('student-stage');
         if (!stage) return;
-        const vw = window.innerWidth;
-        const vh = window.innerHeight;
-        const scale = Math.min((vw - 16) / 1280, (vh - 16) / 760, 1.35);
-        stage.style.transform = `scale(${Math.max(0.25, scale)})`;
+        var scale = Math.min((window.innerWidth - 16) / 1280, (window.innerHeight - 16) / 760, 1.35);
+        stage.style.transform = 'scale(' + Math.max(0.25, scale) + ')';
       }
 
-      /* 定型チップの描画 */
       function renderChips() {
-        const hwChips = document.getElementById('hw-chips');
+        var hwChips = document.getElementById('hw-chips');
         if (hwChips) {
           hwChips.innerHTML = '';
-          HW_CHIPS.forEach((text) => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'chip-btn';
-            btn.textContent = text;
-            btn.addEventListener('click', () => {
-              const el = document.getElementById(`input-hw-${selectedHwIdx}`);
+          HW_CHIPS.forEach(function (text) {
+            var btn = document.createElement('button');
+            btn.type = 'button'; btn.className = 'chip-btn'; btn.textContent = text;
+            btn.addEventListener('click', function () {
+              var el = document.getElementById('input-hw-' + selectedHwIdx);
               if (!el) return;
-              el.value = el.value.trim() ? `${el.value} ${text}`.trim() : text;
-              const entry = getEntryForDate(state.activeDate);
-              entry.homework = [0, 1, 2, 3].map((i) => {
-                const inp = document.getElementById(`input-hw-${i}`);
-                return inp ? inp.value.trim() : '';
+              el.value = el.value.trim() ? (el.value + ' ' + text).trim() : text;
+              var entry = getEntryForDate(state.activeDate);
+              entry.homework = [0, 1, 2, 3].map(function (i) {
+                var target = document.getElementById('input-hw-' + i);
+                return target ? target.value.trim() : '';
               }).filter(Boolean).join('\n');
-              saveState();
-              el.focus();
+              saveState(); el.focus();
             });
             hwChips.appendChild(btn);
           });
         }
 
-        const motiChips = document.getElementById('motimono-chips');
+        var motiChips = document.getElementById('motimono-chips');
         if (motiChips) {
           motiChips.innerHTML = '';
-          MOTIMONO_CHIPS.forEach((text) => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'chip-btn';
-            btn.textContent = text;
-            btn.addEventListener('click', () => {
-              const el = document.getElementById(`input-moti-${selectedMotiIdx}`);
+          MOTIMONO_CHIPS.forEach(function (text) {
+            var btn = document.createElement('button');
+            btn.type = 'button'; btn.className = 'chip-btn'; btn.textContent = text;
+            btn.addEventListener('click', function () {
+              var el = document.getElementById('input-moti-' + selectedMotiIdx);
               if (!el) return;
-              el.value = el.value.trim() ? `${el.value} ${text}`.trim() : text;
-              const entry = getEntryForDate(state.activeDate);
-              entry.motimono = [0, 1].map((i) => {
-                const inp = document.getElementById(`input-moti-${i}`);
-                return inp ? inp.value.trim() : '';
+              el.value = el.value.trim() ? (el.value + ' ' + text).trim() : text;
+              var entry = getEntryForDate(state.activeDate);
+              entry.motimono = [0, 1].map(function (i) {
+                var target = document.getElementById('input-moti-' + i);
+                return target ? target.value.trim() : '';
               }).filter(Boolean).join('\n');
-              saveState();
-              el.focus();
+              saveState(); el.focus();
             });
             motiChips.appendChild(btn);
           });
         }
 
-        const noticeChips = document.getElementById('notice-chips');
+        var noticeChips = document.getElementById('notice-chips');
         if (noticeChips) {
           noticeChips.innerHTML = '';
-          NOTICE_CHIPS.forEach((text) => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'chip-btn';
-            btn.textContent = text;
-            btn.addEventListener('click', () => {
-              const ta = document.getElementById('input-notice');
-              const cur = ta.value.trim();
-              ta.value = cur ? `${cur}\n${text}` : text;
+          NOTICE_CHIPS.forEach(function (text) {
+            var btn = document.createElement('button');
+            btn.type = 'button'; btn.className = 'chip-btn'; btn.textContent = text;
+            btn.addEventListener('click', function () {
+              var ta = document.getElementById('input-notice');
+              if (!ta) return;
+              var cur = ta.value.trim();
+              ta.value = cur ? (cur + '\n' + text) : text;
               getEntryForDate(state.activeDate).notice = ta.value;
               saveState();
             });
@@ -2414,73 +1951,56 @@
           });
         }
 
-        const baseSubjectChips = document.getElementById('base-subject-chips');
+        var baseSubjectChips = document.getElementById('base-subject-chips');
         if (baseSubjectChips) {
           baseSubjectChips.innerHTML = '';
-          const setBaseSubject = (val) => {
-            if (classMeta.role === 'student') return;
-            if (!Array.isArray(state.settings.baseTimetable[editingBaseDay])) {
-              state.settings.baseTimetable[editingBaseDay] = emptyPeriods();
-            }
-            const idx = Math.max(0, Math.min(5, selectedBasePeriodIdx));
-            state.settings.baseTimetable[editingBaseDay][idx].subject = val;
-            selectedBasePeriodIdx = idx < 5 ? idx + 1 : 0;
-            saveState();
-            renderSettingsScreen();
-          };
-          SUBJECT_CHIPS.forEach((label) => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'chip-btn';
-            btn.textContent = label;
-            btn.addEventListener('click', () => setBaseSubject(label));
+          SUBJECT_CHIPS.forEach(function (label) {
+            var btn = document.createElement('button');
+            btn.type = 'button'; btn.className = 'chip-btn'; btn.textContent = label;
+            btn.addEventListener('click', function () {
+              if (!Array.isArray(state.settings.baseTimetable[editingBaseDay])) state.settings.baseTimetable[editingBaseDay] = emptyPeriods();
+              var idx = Math.max(0, Math.min(5, selectedBasePeriodIdx));
+              state.settings.baseTimetable[editingBaseDay][idx].subject = label;
+              selectedBasePeriodIdx = idx < 5 ? idx + 1 : 0;
+              saveState(); renderSettingsScreen();
+            });
             baseSubjectChips.appendChild(btn);
           });
         }
 
-        const teacherSubjectChips = document.getElementById('teacher-subject-chips');
+        var teacherSubjectChips = document.getElementById('teacher-subject-chips');
         if (teacherSubjectChips) {
           teacherSubjectChips.innerHTML = '';
-          const setTeacherSubject = (val) => {
-            const entry = getEntryForDate(state.activeDate);
-            if (entry.sameAsBase) return;
-            const idx = Math.max(0, Math.min(5, selectedTeacherPeriodIdx));
-            if (!entry.periods[idx]) entry.periods[idx] = { subject: '', prep: '' };
-            entry.periods[idx].subject = val;
-            selectedTeacherPeriodIdx = idx < 5 ? idx + 1 : 0;
-            saveState();
-            renderTeacherScreen();
-          };
-          SUBJECT_CHIPS.forEach((label) => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'chip-btn';
-            btn.textContent = label;
-            btn.addEventListener('click', () => setTeacherSubject(label));
+          SUBJECT_CHIPS.forEach(function (label) {
+            var btn = document.createElement('button');
+            btn.type = 'button'; btn.className = 'chip-btn'; btn.textContent = label;
+            btn.addEventListener('click', function () {
+              var entry = getEntryForDate(state.activeDate);
+              if (entry.sameAsBase) return;
+              var idx = Math.max(0, Math.min(5, selectedTeacherPeriodIdx));
+              if (!entry.periods[idx]) entry.periods[idx] = { subject: '', prep: '' };
+              entry.periods[idx].subject = label;
+              selectedTeacherPeriodIdx = idx < 5 ? idx + 1 : 0;
+              saveState(); renderTeacherScreen();
+            });
             teacherSubjectChips.appendChild(btn);
           });
         }
       }
 
-      /* イベント登録 */
       function bindEvents() {
-        // ナビゲーション
-        const onClick = (id, fn) => {
-          const el = document.getElementById(id);
-          if (el) el.addEventListener('click', fn);
-        };
-        onClick('btn-nav-teacher', () => switchView('teacher'));
-        onClick('btn-nav-student', () => switchView('student'));
-        onClick('btn-nav-settings', () => switchView('settings'));
-        onClick('btn-set-teacher', () => switchView('teacher'));
-        onClick('btn-set-student', () => switchView('student'));
-        onClick('btn-go-student-main', () => switchView('student'));
-        onClick('btn-go-student-bottom', () => switchView('student'));
+        var onClick = function (id, fn) { var el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
+        onClick('btn-nav-teacher', function () { switchView('teacher'); });
+        onClick('btn-nav-student', function () { switchView('student'); });
+        onClick('btn-nav-settings', function () { switchView('settings'); });
+        onClick('btn-set-teacher', function () { switchView('teacher'); });
+        onClick('btn-set-student', function () { switchView('student'); });
+        onClick('btn-go-student-main', function () { switchView('student'); });
+        onClick('btn-go-student-bottom', function () { switchView('student'); });
 
-        // 日付変更
-        const inputDateEl = document.getElementById('input-date');
+        var inputDateEl = document.getElementById('input-date');
         if (inputDateEl) {
-          inputDateEl.addEventListener('change', (e) => {
+          inputDateEl.addEventListener('change', function (e) {
             if (e.target.value) {
               state.activeDate = e.target.value;
               saveState();
@@ -2490,192 +2010,137 @@
           });
         }
 
-        // 基本時間割を再反映
-        document.getElementById('btn-apply-base').addEventListener('click', () => {
-          const parts = getDateParts(state.activeDate);
-          const entry = getEntryForDate(state.activeDate);
+        onClick('btn-apply-base', function () {
+          var parts = getDateParts(state.activeDate);
+          var entry = getEntryForDate(state.activeDate);
           entry.periods = getBasePeriodsForWeekday(parts.weekdayIndex);
           entry.sameAsBase = false;
-          saveState();
-          renderTeacherScreen();
-          showToast('基本時間割を反映しました');
+          saveState(); renderTeacherScreen(); showToast('基本時間割を反映しました');
         });
 
-        // 基本時間割通り（○じどおり）チェック
-        document.getElementById('input-same-as-base').addEventListener('change', (e) => {
-          const entry = getEntryForDate(state.activeDate);
-          entry.sameAsBase = Boolean(e.target.checked);
-          saveState();
-          renderTeacherScreen();
-        });
+        var sameCheck = document.getElementById('input-same-as-base');
+        if (sameCheck) {
+          sameCheck.addEventListener('change', function (e) {
+            getEntryForDate(state.activeDate).sameAsBase = Boolean(e.target.checked);
+            saveState(); renderTeacherScreen();
+          });
+        }
 
-        // 宿題・持ちもの・連絡事項入力欄
         function syncHwFromInputs() {
-          const lines = [0, 1, 2, 3].map((i) => {
-            const inp = document.getElementById(`input-hw-${i}`);
-            const val = inp ? inp.value.trim() : '';
+          var lines = [0, 1, 2, 3].map(function (i) {
+            var el = document.getElementById('input-hw-' + i);
+            var val = el ? el.value.trim() : '';
             if (!val) return '';
-            const redInp = document.getElementById(`input-hw-red-${i}`);
-            const isRed = Boolean(redInp && redInp.checked);
-            return isRed ? `[赤] ${val}` : val;
+            var redEl = document.getElementById('input-hw-red-' + i);
+            return (redEl && redEl.checked) ? '[赤] ' + val : val;
           }).filter(Boolean);
           getEntryForDate(state.activeDate).homework = lines.join('\n');
           saveState();
         }
-        [0, 1, 2, 3].forEach((i) => {
-          const el = document.getElementById(`input-hw-${i}`);
-          if (el) {
-            el.addEventListener('focus', () => { selectedHwIdx = i; });
-            el.addEventListener('input', syncHwFromInputs);
-          }
-          const redEl = document.getElementById(`input-hw-red-${i}`);
+        [0, 1, 2, 3].forEach(function (i) {
+          var el = document.getElementById('input-hw-' + i);
+          if (el) { el.addEventListener('focus', function () { selectedHwIdx = i; }); el.addEventListener('input', syncHwFromInputs); }
+          var redEl = document.getElementById('input-hw-red-' + i);
           if (redEl) redEl.addEventListener('change', syncHwFromInputs);
         });
 
         function syncMotiFromInputs() {
-          const lines = [0, 1].map((i) => {
-            const inp = document.getElementById(`input-moti-${i}`);
-            const val = inp ? inp.value.trim() : '';
+          var lines = [0, 1].map(function (i) {
+            var el = document.getElementById('input-moti-' + i);
+            var val = el ? el.value.trim() : '';
             if (!val) return '';
-            const redInp = document.getElementById(`input-moti-red-${i}`);
-            const isRed = Boolean(redInp && redInp.checked);
-            return isRed ? `[赤] ${val}` : val;
+            var redEl = document.getElementById('input-moti-red-' + i);
+            return (redEl && redEl.checked) ? '[赤] ' + val : val;
           }).filter(Boolean);
           getEntryForDate(state.activeDate).motimono = lines.join('\n');
           saveState();
         }
-        [0, 1].forEach((i) => {
-          const el = document.getElementById(`input-moti-${i}`);
-          if (el) {
-            el.addEventListener('focus', () => { selectedMotiIdx = i; });
-            el.addEventListener('input', syncMotiFromInputs);
-          }
-          const redEl = document.getElementById(`input-moti-red-${i}`);
+        [0, 1].forEach(function (i) {
+          var el = document.getElementById('input-moti-' + i);
+          if (el) { el.addEventListener('focus', function () { selectedMotiIdx = i; }); el.addEventListener('input', syncMotiFromInputs); }
+          var redEl = document.getElementById('input-moti-red-' + i);
           if (redEl) redEl.addEventListener('change', syncMotiFromInputs);
         });
 
-        document.getElementById('input-notice').addEventListener('input', (e) => {
-          getEntryForDate(state.activeDate).notice = e.target.value;
-          saveState();
+        var noticeEl = document.getElementById('input-notice');
+        if (noticeEl) noticeEl.addEventListener('input', function (e) { getEntryForDate(state.activeDate).notice = e.target.value; saveState(); });
+        var noticeRedEl = document.getElementById('input-notice-red');
+        if (noticeRedEl) noticeRedEl.addEventListener('change', function (e) { getEntryForDate(state.activeDate).noticeRed = Boolean(e.target.checked); saveState(); });
+
+        document.querySelectorAll('#base-day-tabs .day-tab').forEach(function (btn) {
+          btn.addEventListener('click', function () { editingBaseDay = btn.getAttribute('data-day'); renderSettingsScreen(); });
         });
 
-        document.getElementById('input-notice-red').addEventListener('change', (e) => {
-          getEntryForDate(state.activeDate).noticeRed = Boolean(e.target.checked);
-          saveState();
-        });
+        var defSame = document.getElementById('setting-default-same-as-base');
+        if (defSame) defSame.addEventListener('change', function (e) { state.settings.defaultSameAsBase = Boolean(e.target.checked); saveState(); });
+        var hiraChk = document.getElementById('setting-hiragana-mode');
+        if (hiraChk) hiraChk.addEventListener('change', function (e) { state.settings.hiraganaMode = Boolean(e.target.checked); saveState(); });
 
-        // 設定画面：曜日タブ
-        document.querySelectorAll('#base-day-tabs .day-tab').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            editingBaseDay = btn.getAttribute('data-day');
-            renderSettingsScreen();
-          });
-        });
-
-        document.getElementById('setting-default-same-as-base').addEventListener('change', (e) => {
-          if (classMeta.role === 'student') return;
-          state.settings.defaultSameAsBase = Boolean(e.target.checked);
-          saveState();
-        });
-
-        document.getElementById('setting-hiragana-mode').addEventListener('change', (e) => {
-          state.settings.hiraganaMode = Boolean(e.target.checked);
-          saveState();
-        });
-
-        // JSON書き出し
-        document.getElementById('btn-export-json').addEventListener('click', () => {
-          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `renraku_note_${state.activeDate}.json`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
+        onClick('btn-export-json', function () {
+          var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url; a.download = 'renraku_note_' + state.activeDate + '.json';
+          document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
           showToast('JSONを書き出しました');
         });
 
-        // JSON読み込み
-        document.getElementById('input-import-json').addEventListener('change', (e) => {
-          if (classMeta.role === 'student') return;
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = () => {
-            try {
-              const imported = JSON.parse(String(reader.result));
-              if (imported && imported.settings && imported.entries) {
-                state = imported;
-                saveState();
-                renderSettingsScreen();
-                showToast('バックアップを読み込みました');
-              } else {
-                showToast('形式が正しくありません');
+        var imp = document.getElementById('input-import-json');
+        if (imp) {
+          imp.addEventListener('change', function (e) {
+            var file = e.target.files && e.target.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function () {
+              try {
+                var imported = JSON.parse(String(reader.result));
+                if (imported && imported.settings && imported.entries) {
+                  state = imported; saveState(); renderSettingsScreen(); showToast('バックアップを読み込みました');
+                } else {
+                  showToast('形式が正しくありません');
+                }
+              } catch (err) {
+                showToast('JSONの読み込みに失敗しました');
               }
-            } catch (err) {
-              showToast('JSONの読み込みに失敗しました');
-            }
-          };
-          reader.readAsText(file);
-          e.target.value = '';
-        });
-
-        // 初期化
-        document.getElementById('btn-reset-all').addEventListener('click', () => {
-          if (classMeta.role === 'student') return;
-          state = createDefaultState();
-          saveState();
-          renderSettingsScreen();
-          showToast('初期データに戻しました');
-        });
-
-        const btnDiagForceSave = document.getElementById('btn-diag-force-save');
-        if (btnDiagForceSave) {
-          btnDiagForceSave.addEventListener('click', () => {
-            flushRemoteSync();
+            };
+            reader.readAsText(file); e.target.value = '';
           });
         }
 
-        // 学級登録・接続モーダル
-        const modal = document.getElementById('class-modal');
-        const tabJoin = document.getElementById('tab-class-join');
-        const tabCreate = document.getElementById('tab-class-create');
-        const roleWrap = document.getElementById('modal-role-wrap');
-        const codeWrap = document.getElementById('modal-code-wrap');
-        const roleSelect = document.getElementById('modal-role');
-        let modalMode = 'join';
+        onClick('btn-reset-all', function () {
+          state = createDefaultState(); saveState(); renderSettingsScreen(); showToast('初期データに戻しました');
+        });
+
+        onClick('btn-diag-force-save', flushRemoteSync);
+
+        var modal = document.getElementById('class-modal');
+        var tabJoin = document.getElementById('tab-class-join');
+        var tabCreate = document.getElementById('tab-class-create');
+        var modalMode = 'join';
 
         function syncModalModeUI() {
-          const isCreate = modalMode === 'create';
-          tabJoin.classList.toggle('is-active', !isCreate);
-          tabCreate.classList.toggle('is-active', isCreate);
-          roleWrap.style.display = isCreate ? 'none' : 'flex';
-          const needCode = isCreate || roleSelect.value === 'teacher';
-          codeWrap.style.display = needCode ? 'flex' : 'none';
+          var isCreate = modalMode === 'create';
+          if (tabJoin) tabJoin.classList.toggle('is-active', !isCreate);
+          if (tabCreate) tabCreate.classList.toggle('is-active', isCreate);
         }
 
         function openClassModal() {
           document.getElementById('modal-class-id').value = classMeta.classId || '';
           document.getElementById('modal-edit-code').value = classMeta.editCode || '';
-          roleSelect.value = classMeta.role || 'teacher';
           syncModalModeUI();
-          modal.classList.add('is-open');
+          if (modal) modal.classList.add('is-open');
         }
 
         function closeClassModal() {
-          modal.classList.remove('is-open');
+          if (modal) modal.classList.remove('is-open');
         }
 
-        tabJoin.addEventListener('click', () => { modalMode = 'join'; syncModalModeUI(); });
-        tabCreate.addEventListener('click', () => { modalMode = 'create'; syncModalModeUI(); });
-        roleSelect.addEventListener('change', syncModalModeUI);
-        const btnOpenClassModal = document.getElementById('btn-open-class-modal');
-        if (btnOpenClassModal) btnOpenClassModal.addEventListener('click', openClassModal);
-        document.getElementById('btn-close-class-modal').addEventListener('click', closeClassModal);
+        if (tabJoin) tabJoin.addEventListener('click', function () { modalMode = 'join'; syncModalModeUI(); });
+        if (tabCreate) tabCreate.addEventListener('click', function () { modalMode = 'create'; syncModalModeUI(); });
+        onClick('btn-open-class-modal', openClassModal);
+        onClick('btn-close-class-modal', closeClassModal);
 
-        document.getElementById('btn-modal-local-only').addEventListener('click', () => {
+        onClick('btn-modal-local-only', function () {
           stopFirestoreListeners();
           saveClassMeta({ classId: '', editCode: '', role: 'teacher' });
           setSyncStatus('local', 'ローカルのみ');
@@ -2683,193 +2148,131 @@
           showToast('ローカルのみモードに切り替えました');
         });
 
-        document.getElementById('btn-modal-submit').addEventListener('click', async () => {
-          const cid = sanitizeClassId(document.getElementById('modal-class-id').value);
-          const role = modalMode === 'create' ? 'teacher' : roleSelect.value;
-          const code = document.getElementById('modal-edit-code').value.trim();
+        onClick('btn-modal-submit', function () {
+          var cid = sanitizeClassId(document.getElementById('modal-class-id').value);
+          var code = document.getElementById('modal-edit-code').value.trim();
 
-          if (!cid) {
-            showToast('学級ID（半角英数字）を入力してください');
-            return;
-          }
-          if (role === 'teacher' && !code) {
-            showToast('編集用コードを入力してください');
-            return;
-          }
+          if (!cid) { showToast('学級ID（半角英数字）を入力してください'); return; }
+          if (modalMode === 'create' && !code) { showToast('編集用コードを入力してください'); return; }
 
-          // 既存学級に「先生用」として接続・切替する場合は編集用コードを照合
-          if (firebaseReady && db && modalMode === 'join' && role === 'teacher') {
-            try {
-              const snap = await db.collection('classes').doc(cid).get();
+          var role = (modalMode === 'create' || code) ? 'teacher' : 'student';
+
+          var finishConnect = function () {
+            saveClassMeta({ classId: cid, editCode: code, role: role });
+            if (firebaseReady && db && modalMode === 'create') {
+              db.collection('classes').doc(cid).set({
+                editCode: code, settings: state.settings,
+                updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
+              }, { merge: true }).then(function () {
+                showToast('学級「' + cid + '」を作成して接続しました');
+              }).catch(function (err) {
+                console.error('create class error:', err);
+                showToast('学級の作成に失敗しました（Firebase設定・ルールを確認）');
+              });
+            } else {
+              showToast(code ? '学級「' + cid + '」に接続しました（編集可能）' : '学級「' + cid + '」に接続しました（表示のみ）');
+            }
+            subscribeFirestoreClass();
+            closeClassModal();
+            switchView(role === 'student' ? 'student' : 'teacher');
+          };
+
+          if (firebaseReady && db && modalMode === 'join' && code) {
+            db.collection('classes').doc(cid).get().then(function (snap) {
               if (snap.exists) {
-                const remoteCode = String((snap.data() || {}).editCode || '');
+                var remoteCode = String((snap.data() || {}).editCode || '');
                 if (remoteCode && remoteCode !== code) {
                   showToast('編集用コードが正しくありません');
                   return;
                 }
               }
-            } catch (err) {
+              finishConnect();
+            }).catch(function (err) {
               console.error('verify editCode error:', err);
               showToast('編集用コードの確認に失敗しました');
-              return;
-            }
-          }
-
-          saveClassMeta({ classId: cid, editCode: code, role });
-
-          if (firebaseReady && db && modalMode === 'create') {
-            try {
-              await db.collection('classes').doc(cid).set({
-                editCode: code,
-                settings: state.settings,
-                updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
-              }, { merge: true });
-              showToast(`学級「${cid}」を作成して接続しました`);
-            } catch (err) {
-              console.error('create class error:', err);
-              showToast('学級の作成に失敗しました（Firebase設定・ルールを確認）');
-            }
+            });
           } else {
-            showToast(`学級「${cid}」に接続しました`);
-          }
-
-          subscribeFirestoreClass();
-          closeClassModal();
-          if (role === 'student') {
-            switchView('student');
-          } else {
-            switchView('teacher');
+            finishConnect();
           }
         });
 
-        // 電子黒板用URLコピー
-        const btnCopyStudentUrl = document.getElementById('btn-copy-student-url');
-        if (btnCopyStudentUrl) btnCopyStudentUrl.addEventListener('click', () => {
-          const url = classMeta.classId
-            ? `${PUBLIC_BASE_URL}#${encodeURIComponent(classMeta.classId)}`
-            : PUBLIC_BASE_URL;
-          const ta = document.createElement('textarea');
-          ta.value = url;
-          document.body.appendChild(ta);
-          ta.select();
-          try {
-            document.execCommand('copy');
-            showToast('電子黒板用URLをコピーしました');
-          } catch (e) {
-            showToast('コピーに失敗しました');
-          }
+        onClick('btn-copy-student-url', function () {
+          var url = classMeta.classId ? PUBLIC_BASE_URL + '#' + encodeURIComponent(classMeta.classId) : PUBLIC_BASE_URL;
+          var ta = document.createElement('textarea');
+          ta.value = url; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); showToast('電子黒板用URLをコピーしました'); }
+          catch (e) { showToast('コピーに失敗しました'); }
           document.body.removeChild(ta);
         });
 
-        // 電子黒板画面：メニュー開閉（Esc / Ctrl+E / Cmd+E / 右下ヒントクリック）
-        const studentScreen = document.getElementById('screen-student');
-        function toggleStudentMenu() {
-          studentScreen.classList.toggle('menu-open');
-        }
-
-        document.getElementById('student-hint').addEventListener('click', toggleStudentMenu);
-        document.getElementById('bar-hide-menu').addEventListener('click', () => {
-          studentScreen.classList.remove('menu-open');
-        });
-        document.getElementById('bar-back-teacher').addEventListener('click', () => {
-          if (classMeta.role === 'student') return;
-          studentScreen.classList.remove('menu-open');
+        var studentScreen = document.getElementById('screen-student');
+        function toggleStudentMenu() { if (studentScreen) studentScreen.classList.toggle('menu-open'); }
+        onClick('student-hint', toggleStudentMenu);
+        onClick('bar-hide-menu', function () { if (studentScreen) studentScreen.classList.remove('menu-open'); });
+        onClick('bar-back-teacher', function () {
+          if (isReadOnlyMode()) return;
+          if (studentScreen) studentScreen.classList.remove('menu-open');
           switchView('teacher');
         });
-        const barOpenSettings = document.getElementById('bar-open-settings');
-        if (barOpenSettings) {
-          barOpenSettings.addEventListener('click', () => {
-            studentScreen.classList.remove('menu-open');
-            switchView('settings');
-          });
-        }
-        document.getElementById('bar-prev-day').addEventListener('click', () => {
-          state.activeDate = shiftDate(state.activeDate, -1);
-          saveLocalOnly();
-          subscribeFirestoreDay(state.activeDate);
-          renderStudentScreen();
+        onClick('bar-open-settings', function () {
+          if (studentScreen) studentScreen.classList.remove('menu-open');
+          switchView('settings');
         });
-        document.getElementById('bar-next-day').addEventListener('click', () => {
-          state.activeDate = shiftDate(state.activeDate, 1);
-          saveLocalOnly();
-          subscribeFirestoreDay(state.activeDate);
-          renderStudentScreen();
+        onClick('bar-prev-day', function () {
+          state.activeDate = shiftDate(state.activeDate, -1); saveState(); subscribeFirestoreDay(state.activeDate); renderStudentScreen();
         });
-        const barHiraganaToggle = document.getElementById('bar-hiragana-toggle');
-        if (barHiraganaToggle) barHiraganaToggle.addEventListener('click', () => {
-          state.settings.hiraganaMode = !state.settings.hiraganaMode;
-          saveState();
-          renderStudentScreen();
+        onClick('bar-next-day', function () {
+          state.activeDate = shiftDate(state.activeDate, 1); saveState(); subscribeFirestoreDay(state.activeDate); renderStudentScreen();
         });
-        document.getElementById('bar-font-toggle').addEventListener('click', () => {
-          state.settings.fontLarge = !state.settings.fontLarge;
-          saveState();
-          renderStudentScreen();
+        onClick('bar-hiragana-toggle', function () {
+          state.settings.hiraganaMode = !state.settings.hiraganaMode; saveState(); renderStudentScreen();
         });
-        document.getElementById('bar-fullscreen').addEventListener('click', () => {
+        onClick('bar-font-toggle', function () {
+          state.settings.fontLarge = !state.settings.fontLarge; saveState(); renderStudentScreen();
+        });
+        onClick('bar-fullscreen', function () {
           if (!document.fullscreenElement) {
-            document.documentElement.requestFullscreen().catch(() => {});
+            if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {});
           } else {
-            document.exitFullscreen().catch(() => {});
+            if (document.exitFullscreen) document.exitFullscreen().catch(function () {});
           }
         });
-        document.getElementById('bar-print').addEventListener('click', () => {
-          window.print();
-        });
+        onClick('bar-print', function () { window.print(); });
 
-        // キーボードショートカット
-        document.addEventListener('keydown', (e) => {
+        document.addEventListener('keydown', function (e) {
           if (document.body.getAttribute('data-view') !== 'student') return;
-          if (e.key === 'Escape') {
-            toggleStudentMenu();
-          } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'e') {
-            e.preventDefault();
-            toggleStudentMenu();
-          }
+          if (e.key === 'Escape') toggleStudentMenu();
+          else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'e') { e.preventDefault(); toggleStudentMenu(); }
         });
 
-        window.addEventListener('resize', () => {
-          if (document.body.getAttribute('data-view') === 'student') {
-            fitStudentStage();
-          }
+        window.addEventListener('resize', function () {
+          if (document.body.getAttribute('data-view') === 'student') fitStudentStage();
         });
 
-        // 画面を閉じる・再読み込み・アプリ切替の直前に未送信データを即時送信
-        window.addEventListener('pagehide', () => {
-          if (hasPendingRemoteSync) flushRemoteSync();
-        });
-        document.addEventListener('visibilitychange', () => {
-          if (document.visibilityState === 'hidden' && hasPendingRemoteSync) {
-            flushRemoteSync();
-          }
+        window.addEventListener('pagehide', function () { if (hasPendingRemoteSync) flushRemoteSync(); });
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'hidden' && hasPendingRemoteSync) flushRemoteSync();
         });
       }
 
-      /* 初期化 */
       renderChips();
       bindEvents();
       initFirebase();
 
-      /* URLパラメータ（?c=... / ?view=student / #...）の優先適用 */
-      const urlParams = parseUrlParams();
+      var urlParams = parseUrlParams();
       if (urlParams.classId) {
-        const nextRole = urlParams.view === 'student' ? 'student' : classMeta.role;
         saveClassMeta({
           classId: urlParams.classId,
           editCode: urlParams.classId === classMeta.classId ? classMeta.editCode : '',
-          role: nextRole
+          role: 'teacher'
         });
       } else {
         updateClassMetaUI();
       }
 
-      if (classMeta.classId) {
-        subscribeFirestoreClass();
-      }
+      if (classMeta.classId) subscribeFirestoreClass();
 
-      const initialView = (urlParams.view === 'teacher' && classMeta.role === 'student')
-        ? 'student'
-        : (urlParams.view || 'student');
+      var initialView = (urlParams.view === 'teacher' && isReadOnlyMode()) ? 'student' : (urlParams.view || 'student');
       switchView(initialView);
     })();
   </script>
