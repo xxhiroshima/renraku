@@ -1253,6 +1253,14 @@
             <button id="btn-copy-student-url" type="button" class="btn btn-soft">電子黒板用URLをコピー</button>
           </div>
         </div>
+        <div id="sync-diag-box" style="margin-top:6px; padding:10px 12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; font-size:12px; line-height:1.6; color:#334155;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong>同期診断（保存・読み込み状況）</strong>
+            <button id="btn-diag-force-save" type="button" class="btn" style="padding:4px 10px; font-size:12px;">今すぐクラウド保存テスト</button>
+          </div>
+          <div id="sync-diag-save">保存：まだ実行されていません</div>
+          <div id="sync-diag-load">読込：まだ実行されていません</div>
+        </div>
       </div>
 
       <!-- 2. 基本時間割の登録 -->
@@ -1553,6 +1561,15 @@
       let unsubscribeDayDoc = null;
       let remoteSyncTimer = null;
       let isApplyingRemote = false;
+      let hasPendingRemoteSync = false;
+
+      function updateSyncDiag(kind, text) {
+        const el = document.getElementById(kind === 'save' ? 'sync-diag-save' : 'sync-diag-load');
+        if (!el) return;
+        const now = new Date();
+        const t = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+        el.textContent = `${kind === 'save' ? '保存' : '読込'} [${t}]：${text}`;
+      }
 
       function isFirebaseConfigured() {
         return Boolean(
@@ -1565,6 +1582,30 @@
       }
 
       function setSyncStatus(mode, label) {
+        const saveBadge = document.getElementById('save-status');
+        if (saveBadge) {
+          if (mode === 'syncing') {
+            saveBadge.textContent = 'クラウド保存中…';
+            saveBadge.style.background = '#fef9c3';
+            saveBadge.style.color = '#854d0e';
+            saveBadge.style.borderColor = '#eab308';
+          } else if (mode === 'online') {
+            saveBadge.textContent = 'クラウド保存完了';
+            saveBadge.style.background = '#dcfce7';
+            saveBadge.style.color = '#166534';
+            saveBadge.style.borderColor = '#86efac';
+          } else if (mode === 'error') {
+            saveBadge.textContent = label || '保存失敗';
+            saveBadge.style.background = '#fee2e2';
+            saveBadge.style.color = '#991b1b';
+            saveBadge.style.borderColor = '#fca5a5';
+          } else {
+            saveBadge.textContent = '端末に保存済み';
+            saveBadge.style.background = '#f1f5f9';
+            saveBadge.style.color = '#475569';
+            saveBadge.style.borderColor = '#cbd5e1';
+          }
+        }
         ['sync-status-teacher', 'sync-status-settings'].forEach((id) => {
           const el = document.getElementById(id);
           if (!el) return;
@@ -1718,6 +1759,8 @@
         const dayRef = db.collection('classes').doc(classMeta.classId).collection('days').doc(dateISO);
         unsubscribeDayDoc = dayRef.onSnapshot((snap) => {
           if (!snap.exists || snap.metadata.hasPendingWrites) return;
+          if (hasPendingRemoteSync) return;
+          updateSyncDiag('load', `OK（${classMeta.classId} / ${dateISO}）`);
           const remote = snap.data() || {};
           isApplyingRemote = true;
           state.entries[dateISO] = {
@@ -1742,43 +1785,59 @@
           setSyncStatus('online', 'オンライン同期済');
         }, (err) => {
           console.error('day onSnapshot error:', err);
+          updateSyncDiag('load', `エラー（${err && err.code ? err.code : 'unknown'}）`);
           setSyncStatus('error', '同期エラー');
         });
+      }
+
+      async function flushRemoteSync() {
+        if (!firebaseReady || !db || !classMeta.classId || classMeta.role !== 'teacher' || isApplyingRemote) {
+          return;
+        }
+        clearTimeout(remoteSyncTimer);
+        remoteSyncTimer = null;
+        hasPendingRemoteSync = true;
+        setSyncStatus('syncing', '同期中');
+        try {
+          const classRef = db.collection('classes').doc(classMeta.classId);
+          await classRef.set({
+            editCode: classMeta.editCode,
+            settings: state.settings,
+            updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge: true });
+
+          const entry = getEntryForDate(state.activeDate);
+          await classRef.collection('days').doc(state.activeDate).set({
+            editCode: classMeta.editCode,
+            sameAsBase: Boolean(entry.sameAsBase),
+            periods: entry.periods,
+            homework: entry.homework || '',
+            motimono: entry.motimono || '',
+            notice: entry.notice || '',
+            noticeRed: Boolean(entry.noticeRed),
+            updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge: true });
+
+          hasPendingRemoteSync = false;
+          updateSyncDiag('save', `OK（${classMeta.classId} / ${state.activeDate}）`);
+          setSyncStatus('online', 'オンライン同期済');
+        } catch (err) {
+          console.error('Firestore save error:', err);
+          hasPendingRemoteSync = false;
+          const code = err && err.code ? err.code : 'unknown';
+          updateSyncDiag('save', `失敗（${code}）`);
+          setSyncStatus('error', `保存失敗(${code})`);
+        }
       }
 
       function scheduleRemoteSync() {
         if (!firebaseReady || !db || !classMeta.classId || classMeta.role !== 'teacher' || isApplyingRemote) {
           return;
         }
+        hasPendingRemoteSync = true;
         setSyncStatus('syncing', '同期中');
         clearTimeout(remoteSyncTimer);
-        remoteSyncTimer = setTimeout(async () => {
-          try {
-            const classRef = db.collection('classes').doc(classMeta.classId);
-            await classRef.set({
-              editCode: classMeta.editCode,
-              settings: state.settings,
-              updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
-            }, { merge: true });
-
-            const entry = getEntryForDate(state.activeDate);
-            await classRef.collection('days').doc(state.activeDate).set({
-              editCode: classMeta.editCode,
-              sameAsBase: Boolean(entry.sameAsBase),
-              periods: entry.periods,
-              homework: entry.homework || '',
-              motimono: entry.motimono || '',
-              notice: entry.notice || '',
-              noticeRed: Boolean(entry.noticeRed),
-              updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
-            }, { merge: true });
-
-            setSyncStatus('online', 'オンライン同期済');
-          } catch (err) {
-            console.error('Firestore save error:', err);
-            setSyncStatus('error', '同期エラー（コード確認）');
-          }
-        }, 900);
+        remoteSyncTimer = setTimeout(flushRemoteSync, 900);
       }
 
       function showToast(msg) {
@@ -1795,8 +1854,6 @@
       function saveLocalOnly() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          const badge = document.getElementById('save-status');
-          if (badge) badge.textContent = '自動保存済み';
         } catch (e) {
           showToast('ブラウザの保存容量が制限されています');
         }
@@ -2515,6 +2572,13 @@
           showToast('初期データに戻しました');
         });
 
+        const btnDiagForceSave = document.getElementById('btn-diag-force-save');
+        if (btnDiagForceSave) {
+          btnDiagForceSave.addEventListener('click', () => {
+            flushRemoteSync();
+          });
+        }
+
         // 学級登録・接続モーダル
         const modal = document.getElementById('class-modal');
         const tabJoin = document.getElementById('tab-class-join');
@@ -2682,6 +2746,16 @@
         window.addEventListener('resize', () => {
           if (document.body.getAttribute('data-view') === 'student') {
             fitStudentStage();
+          }
+        });
+
+        // 画面を閉じる・再読み込み・アプリ切替の直前に未送信データを即時送信
+        window.addEventListener('pagehide', () => {
+          if (hasPendingRemoteSync) flushRemoteSync();
+        });
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden' && hasPendingRemoteSync) {
+            flushRemoteSync();
           }
         });
       }
